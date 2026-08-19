@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+/* HEADER */
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:45px 20px 75px;
+}
+
+.avatar{
+    width:105px;
+    height:105px;
+    border-radius:50%;
+    background:#071b36;
+    border:4px solid #d4af37;
+    color:#d4af37;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    font-size:34px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.hero .role{
+    color:#d4af37;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1000px;
+    margin:-45px auto 50px;
+    padding:0 20px;
+    position:relative;
+}
+
+/* CARD */
+
+.profile-card{
+    background:white;
+    border-radius:14px;
+    padding:30px;
+    box-shadow:0 7px 25px rgba(0,0,0,.08);
+}
+
+/* TOP */
+
+.profile-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #e5e8ed;
+    padding-bottom:20px;
+    margin-bottom:25px;
+}
+
+.member-id{
+    color:#687386;
+    font-size:13px;
+}
+
+.status{
+    background:#e7f7ed;
+    color:#18864b;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* LOADING */
+
+.loading{
+    text-align:center;
+    padding:40px;
+    color:#687386;
+}
+
+/* SECTION */
+
+.section{
+    margin-top:30px;
+}
+
+.section h2{
+    font-size:20px;
+    margin-bottom:15px;
+    border-left:4px solid #d4af37;
+    padding-left:10px;
+}
+
+/* INFO */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.info{
+    background:#f7f9fc;
+    padding:18px;
+    border-radius:9px;
+}
+
+.info span{
+    display:block;
+    color:#687386;
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+.info strong{
+    font-size:14px;
+    word-break:break-word;
+}
+
+/* ABOUT */
+
+.about{
+    background:#f7f9fc;
+    padding:18px;
+    border-radius:9px;
+    color:#687386;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* TAGS */
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.tag{
+    background:#edf2f7;
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* BUTTONS */
+
+.actions{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+}
+
+.btn{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    padding:13px;
+    border-radius:7px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.primary{
+    background:#071b36;
+    color:white;
+}
+
+.secondary{
+    border:1px solid #071b36;
+    color:#071b36;
+}
+
+/* MESSAGE */
+
+.message{
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    line-height:1.6;
+}
+
+.error{
+    background:#fff0f0;
+    color:#b42318;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile-top{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:25px;
+    }
+
+    .profile-card{
+        padding:22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<div class="avatar" id="avatar">
+👤
+</div>
+
+<h1 id="heroName">
+Loading...
+</h1>
+
+<div class="role" id="heroProfession">
+Member
+</div>
+
+</section>
+
+
+<div class="container">
+
+<div class="profile-card">
+
+<div class="profile-top">
+
+<div class="member-id">
+
+Membership ID:
+<strong id="membershipId">
+Loading...
+</strong>
+
+</div>
+
+<div class="status">
+✓ Active Member
+</div>
+
+</div>
+
+
+<div id="loading" class="loading">
+⏳ Loading your profile...
+</div>
+
+
+<div id="profileContent" style="display:none;">
+
+
+<!-- PERSONAL INFORMATION -->
+
+<div class="section">
+
+<h2>
+👤 Personal Information
+</h2>
+
+<div class="info-grid">
+
+<div class="info">
+
+<span>Full Name</span>
+
+<strong id="fullName">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>Email Address</span>
+
+<strong id="email">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>Phone Number</span>
+
+<strong id="phone">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>Gender</span>
+
+<strong id="gender">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>State</span>
+
+<strong id="state">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>City / LGA</span>
+
+<strong id="city">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>Profession</span>
+
+<strong id="profession">
+-
+</strong>
+
+</div>
+
+
+<div class="info">
+
+<span>Member Since</span>
+
+<strong id="memberSince">
+-
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EDUCATION -->
+
+<div class="section">
+
+<h2>
+🎓 Education
+</h2>
+
+<div class="info">
+
+<span>Education Level</span>
+
+<strong id="education">
+-
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- SKILLS -->
+
+<div class="section">
+
+<h2>
+💼 Skills
+</h2>
+
+<div class="tags" id="skills">
+</div>
+
+</div>
+
+
+<!-- INTEREST -->
+
+<div class="section">
+
+<h2>
+🎯 Area of Interest
+</h2>
+
+<div class="info">
+
+<span>Interest</span>
+
+<strong id="interest">
+-
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="section">
+
+<h2>
+📝 About Member
+</h2>
+
+<div class="about">
+
+<p id="about">
+Welcome to Success Circle. Your member profile information will appear here.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- ACTIONS -->
+
+<div class="actions">
+
+<a href="dashboard.html" class="btn primary">
+🏠 Dashboard
+</a>
+
+<a href="#" id="logoutBtn" class="btn secondary">
+🚪 Logout
+</a>
+
+</div>
+
+
+</div>
+
+
+<div
+id="errorMessage"
+class="message error">
+</div>
+
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/*
+====================================================
+SUCCESS CIRCLE SUPABASE
+====================================================
+*/
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+
+const { createClient } =
+supabase;
+
+
+const client =
+createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/*
+====================================================
+ELEMENTS
+====================================================
+*/
+
+const loading =
+document.getElementById("loading");
+
+const profileContent =
+document.getElementById("profileContent");
+
+const errorMessage =
+document.getElementById("errorMessage");
+
+
+/*
+====================================================
+LOAD MEMBER PROFILE
+====================================================
+*/
+
+async function loadProfile(){
+
+try{
+
+
+/*
+GET CURRENT USER
+*/
+
+const {
+data: {
+user
+},
+error: authError
+} =
+await client.auth.getUser();
+
+
+if(authError){
+
+throw authError;
+
+}
+
+
+if(!user){
+
+window.location.href =
+"login.html";
+
+return;
+
+}
+
+
+/*
+USER EMAIL
+*/
+
+const userEmail =
+user.email || "-";
+
+
+/*
+GET PROFILE FROM DATABASE
+*/
+
+const {
+data: profile,
+error: profileError
+} =
+await client
+.from("profiles")
+.select("*")
+.eq("id", user.id)
+.maybeSingle();
+
+
+if(profileError){
+
+throw profileError;
+
+}
+
+
+/*
+IF PROFILE DOES NOT EXIST
+*/
+
+if(!profile){
+
+throw new Error(
+"Your profile information could not be found."
+);
+
+}
+
+
+/*
+GET VALUES
+*/
+
+const fullName =
+profile.full_name ||
+user.user_metadata?.full_name ||
+"Success Circle Member";
+
+
+const phone =
+profile.phone ||
+user.user_metadata?.phone ||
+"-";
+
+
+const state =
+profile.state ||
+user.user_metadata?.state ||
+"-";
+
+
+const city =
+profile.city ||
+user.user_metadata?.city ||
+"-";
+
+
+const profession =
+profile.profession ||
+user.user_metadata?.profession ||
+"Member";
+
+
+const gender =
+profile.gender ||
+user.user_metadata?.gender ||
+"-";
+
+
+const education =
+profile.education ||
+user.user_metadata?.education ||
+"-";
+
+
+const interest =
+profile.interest ||
+user.user_metadata?.interest ||
+"-";
+
+
+const membershipId =
+profile.membership_id ||
+"SC-2026-" +
+user.id
+.substring(0,8)
+.toUpperCase();
+
+
+/*
+MEMBER SINCE
+*/
+
+let memberSince = "-";
+
+if(user.created_at){
+
+const date =
+new Date(user.created_at);
+
+memberSince =
+date.toLocaleDateString(
+"en-US",
+{
+month:"long",
+year:"numeric"
+}
+);
+
+}
+
+
+/*
+====================================================
+DISPLAY BASIC INFORMATION
+====================================================
+*/
+
+document.getElementById(
+"heroName"
+).textContent =
+fullName;
+
+
+document.getElementById(
+"heroProfession"
+).textContent =
+profession;
+
+
+document.getElementById(
+"fullName"
+).textContent =
+fullName;
+
+
+document.getElementById(
+"email"
+).textContent =
+userEmail;
+
+
+document.getElementById(
+"phone"
+).textContent =
+phone;
+
+
+document.getElementById(
+"gender"
+).textContent =
+formatText(gender);
+
+
+document.getElementById(
+"state"
+).textContent =
+state;
+
+
+document.getElementById(
+"city"
+).textContent =
+city;
+
+
+document.getElementById(
+"profession"
+).textContent =
+profession;
+
+
+document.getElementById(
+"education"
+).textContent =
+education;
+
+
+document.getElementById(
+"interest"
+).textContent =
+interest;
+
+
+document.getElementById(
+"membershipId"
+).textContent =
+membershipId;
+
+
+document.getElementById(
+"memberSince"
+).textContent =
+memberSince;
+
+
+/*
+====================================================
+AVATAR INITIALS
+====================================================
+*/
+
+const initials =
+getInitials(fullName);
+
+document.getElementById(
+"avatar"
+).textContent =
+initials;
+
+
+/*
+====================================================
+SKILLS
+====================================================
+*/
+
+const skillsContainer =
+document.getElementById("skills");
+
+
+skillsContainer.innerHTML = "";
+
+
+const skills =
+profile.skills ||
+user.user_metadata?.skills ||
+"";
+
+
+if(skills){
+
+const skillList =
+skills
+.split(",")
+.map(skill => skill.trim())
+.filter(skill => skill);
+
+
+skillList.forEach(
+function(skill){
+
+const tag =
+document.createElement("span");
+
+tag.className =
+"tag";
+
+tag.textContent =
+skill;
+
+skillsContainer.appendChild(tag);
+
+}
+);
+
+}else{
+
+const tag =
+document.createElement("span");
+
+tag.className =
+"tag";
+
+tag.textContent =
+"No skills added yet";
+
+skillsContainer.appendChild(tag);
+
+}
+
+
+/*
+====================================================
+ABOUT
+====================================================
+*/
+
+const about =
+profile.bio ||
+skills ||
+"Success Circle member committed to learning, skills development, networking and personal growth.";
+
+
+document.getElementById(
+"about"
+).textContent =
+about;
+
+
+/*
+SHOW PROFILE
+*/
+
+loading.style.display =
+"none";
+
+profileContent.style.display =
+"block";
+
+
+}
+catch(error){
+
+console.error(
+"Profile Error:",
+error
+);
+
+
+loading.style.display =
+"none";
+
+
+errorMessage.textContent =
+"❌ " +
+(
+error.message ||
+"Unable to load your profile."
+);
+
+
+errorMessage.style.display =
+"block";
+
+}
+
+}
+
+
+/*
+====================================================
+FORMAT TEXT
+====================================================
+*/
+
+function formatText(text){
+
+if(!text || text === "-"){
+return "-";
+}
+
+return text
+.charAt(0)
+.toUpperCase() +
+text
+.slice(1);
+
+}
+
+
+/*
+====================================================
+GET INITIALS
+====================================================
+*/
+
+function getInitials(name){
+
+if(!name){
+return "SC";
+}
+
+const words =
+name
+.trim()
+.split(/\s+/);
+
+
+if(words.length === 1){
+
+return words[0]
+.substring(0,2)
+.toUpperCase();
+
+}
+
+
+return (
+words[0].charAt(0) +
+words[1].charAt(0)
+).toUpperCase();
+
+}
+
+
+/*
+====================================================
+LOGOUT
+====================================================
+*/
+
+document.getElementById(
+"logoutBtn"
+).addEventListener(
+"click",
+async function(event){
+
+event.preventDefault();
+
+
+await client.auth.signOut();
+
+
+window.location.href =
+"login.html";
+
+}
+);
+
+
+/*
+====================================================
+START
+====================================================
+*/
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Digital Membership ID | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6fa;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:50px 6%;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.container{
+    max-width:850px;
+    margin:45px auto;
+    padding:0 20px;
+}
+
+.id-card{
+    position:relative;
+    overflow:hidden;
+    background:#071b36;
+    color:white;
+    border:4px solid #d4af37;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+
+.id-card:before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:50%;
+    right:-100px;
+    bottom:-100px;
+}
+
+.id-card:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border:1px solid rgba(212,175,55,.2);
+    border-radius:50%;
+    left:-80px;
+    top:-80px;
+}
+
+.id-header{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(212,175,55,.5);
+    padding-bottom:20px;
+}
+
+.brand h2{
+    color:#d4af37;
+    font-size:27px;
+}
+
+.brand p{
+    font-size:12px;
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.crown{
+    font-size:45px;
+}
+
+.id-body{
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:30px;
+    align-items:center;
+    padding:30px 0;
+}
+
+.photo{
+    width:135px;
+    height:155px;
+    background:#d4af37;
+    color:#071b36;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    flex-shrink:0;
+}
+
+.info{
+    flex:1;
+}
+
+.info h2{
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.info p{
+    margin:9px 0;
+}
+
+.info strong{
+    color:#d4af37;
+}
+
+.status{
+    display:inline-block;
+    background:#d4af37;
+    color:#071b36;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.id-footer{
+    position:relative;
+    z-index:2;
+    border-top:1px solid rgba(212,175,55,.5);
+    padding-top:18px;
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+}
+
+.id-footer span{
+    color:#d4af37;
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:7px;
+    background:#071b36;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn.gold{
+    background:#d4af37;
+    color:#071b36;
+}
+
+.info-box{
+    background:white;
+    margin-top:35px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+}
+
+.info-box h3{
+    color:#071b36;
+    margin-bottom:12px;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 6%;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:600px){
+
+    .id-card{
+        padding:20px;
+    }
+
+    .id-body{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .id-header{
+        align-items:flex-start;
+    }
+
+    .brand h2{
+        font-size:22px;
+    }
+
+    .crown{
+        font-size:35px;
+    }
+
+    .id-footer{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .hero h1{
+        font-size:29px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Digital Membership ID</h1>
+
+<p>
+Your official Success Circle digital membership identification.
+</p>
+
+</section>
+
+
+<div class="container">
+
+
+<div class="id-card" id="membershipCard">
+
+
+<div class="id-header">
+
+<div class="brand">
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+EMPOWER • EDUCATE • ELEVATE
+</p>
+
+</div>
+
+<div class="crown">
+👑
+</div>
+
+</div>
+
+
+<div class="id-body">
+
+
+<div class="photo">
+👤
+</div>
+
+
+<div class="info">
+
+<h2>MEMBER</h2>
+
+<p>
+<strong>Name:</strong>
+Success Circle Member
+</p>
+
+<p>
+<strong>Member ID:</strong>
+SC-2026-0001
+</p>
+
+<p>
+<strong>State:</strong>
+Nigeria
+</p>
+
+<p>
+<strong>City/LGA:</strong>
+Member Location
+</p>
+
+<p>
+<strong>Membership:</strong>
+Founding Member
+</p>
+
+<span class="status">
+● ACTIVE MEMBER
+</span>
+
+</div>
+
+</div>
+
+
+<div class="id-footer">
+
+<div>
+Issued: <span>2026</span>
+</div>
+
+<div>
+Status: <span>Verified Member</span>
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="actions">
+
+<button
+class="btn gold"
+onclick="window.print()">
+🖨️ Print / Save ID
+</button>
+
+<a
+href="dashboard.html"
+class="btn">
+← Back to Dashboard
+</a>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+🪪 About Your Digital ID
+</h3>
+
+<p>
+This digital membership card represents your membership
+with Success Circle. Your member information will later be
+connected to the secure membership database.
+</p>
+
+<br>
+
+<p>
+The Member ID will be automatically generated when the
+registration and backend system are connected.
+</p>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+</html>

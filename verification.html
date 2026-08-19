@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Verification | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+/* HEADER */
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.7;
+    color:#e5eaf1;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:850px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+/* VERIFY CARD */
+
+.verify-card{
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 7px 25px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.verify-card h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.verify-card .description{
+    text-align:center;
+    color:#687386;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+/* TYPE BUTTONS */
+
+.types{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.type-btn{
+    padding:12px;
+    border:1px solid #dfe4eb;
+    background:#f7f9fc;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+    color:#071b36;
+}
+
+.type-btn.active{
+    background:#071b36;
+    color:#d4af37;
+    border-color:#071b36;
+}
+
+/* INPUT */
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #dfe4eb;
+    border-radius:7px;
+    outline:none;
+    font-size:14px;
+}
+
+.input-group input:focus{
+    border-color:#d4af37;
+}
+
+/* BUTTON */
+
+.verify-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:7px;
+    background:#d4af37;
+    color:#071b36;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.verify-btn:hover{
+    opacity:.9;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    margin-top:25px;
+    padding:25px;
+    border-radius:10px;
+}
+
+.result.success{
+    background:#eaf8ef;
+    border:1px solid #b8e4c7;
+}
+
+.result.error{
+    background:#fff0f0;
+    border:1px solid #f1b8b8;
+}
+
+.result h3{
+    margin-bottom:12px;
+}
+
+.result.success h3{
+    color:#18864b;
+}
+
+.result.error h3{
+    color:#c62828;
+}
+
+.result p{
+    color:#586678;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.result-info{
+    margin-top:15px;
+    background:white;
+    padding:15px;
+    border-radius:8px;
+}
+
+.result-info div{
+    padding:8px 0;
+    border-bottom:1px solid #edf0f4;
+    font-size:13px;
+}
+
+.result-info div:last-child{
+    border-bottom:none;
+}
+
+.result-info span{
+    color:#687386;
+}
+
+/* INFORMATION */
+
+.info{
+    background:#071b36;
+    color:white;
+    padding:30px;
+    border-radius:14px;
+    text-align:center;
+}
+
+.info h2{
+    color:#d4af37;
+    margin-bottom:12px;
+}
+
+.info p{
+    color:#e5eaf1;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    .types{
+        grid-template-columns:1fr;
+    }
+
+    .verify-card{
+        padding:22px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>🪪 Verify a Document</h1>
+
+<p>
+Verify the authenticity of a Success Circle membership,
+certificate or award using its unique identification number.
+</p>
+
+</section>
+
+
+<div class="container">
+
+
+<div class="verify-card">
+
+<h2>🔍 Verification Portal</h2>
+
+<p class="description">
+Select the type of document you want to verify and enter
+the identification number shown on the document.
+</p>
+
+
+<!-- TYPES -->
+
+<div class="types">
+
+<button
+class="type-btn active"
+onclick="selectType('certificate',this)">
+📜 Certificate
+</button>
+
+<button
+class="type-btn"
+onclick="selectType('award',this)">
+🏆 Award
+</button>
+
+<button
+class="type-btn"
+onclick="selectType('membership',this)">
+🪪 Membership
+</button>
+
+</div>
+
+
+<div class="input-group">
+
+<label id="inputLabel">
+Certificate Number
+</label>
+
+<input
+type="text"
+id="verificationNumber"
+placeholder="Example: SC-CERT-2026-0001">
+
+</div>
+
+
+<button
+class="verify-btn"
+onclick="verifyDocument()">
+
+🔎 Verify Now
+
+</button>
+
+
+<!-- SUCCESS -->
+
+<div
+class="result success"
+id="successResult">
+
+<h3>
+✅ Verification Successful
+</h3>
+
+<p>
+The document number was found in the Success Circle
+verification records.
+</p>
+
+
+<div class="result-info">
+
+<div>
+<span>Name:</span>
+<strong id="resultName"></strong>
+</div>
+
+<div>
+<span>Document:</span>
+<strong id="resultDocument"></strong>
+</div>
+
+<div>
+<span>Number:</span>
+<strong id="resultNumber"></strong>
+</div>
+
+<div>
+<span>Date:</span>
+<strong id="resultDate"></strong>
+</div>
+
+<div>
+<span>Status:</span>
+<strong>Verified ✓</strong>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ERROR -->
+
+<div
+class="result error"
+id="errorResult">
+
+<h3>
+❌ Verification Failed
+</h3>
+
+<p>
+We could not find this identification number in the
+current verification records. Please check the number
+and try again.
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="info">
+
+<h2>🔐 Why Verify?</h2>
+
+<p>
+Verification helps organizations, employers and other
+authorized parties confirm that a Success Circle document
+was genuinely issued by the platform.
+</p>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+/* CURRENT TYPE */
+
+let currentType = "certificate";
+
+
+function selectType(type,button){
+
+    currentType = type;
+
+    let buttons =
+    document.querySelectorAll(".type-btn");
+
+    buttons.forEach(function(btn){
+
+        btn.classList.remove("active");
+
+    });
+
+    button.classList.add("active");
+
+
+    let label =
+    document.getElementById("inputLabel");
+
+    let input =
+    document.getElementById("verificationNumber");
+
+
+    if(type === "certificate"){
+
+        label.innerText = "Certificate Number";
+
+        input.placeholder =
+        "Example: SC-CERT-2026-0001";
+
+    }
+
+
+    if(type === "award"){
+
+        label.innerText = "Award Number";
+
+        input.placeholder =
+        "Example: SC-AWARD-2026-0001";
+
+    }
+
+
+    if(type === "membership"){
+
+        label.innerText = "Membership ID";
+
+        input.placeholder =
+        "Example: SC-2026-0001";
+
+    }
+
+}
+
+
+/* VERIFY */
+
+function verifyDocument(){
+
+    let number =
+    document
+    .getElementById("verificationNumber")
+    .value
+    .trim()
+    .toUpperCase();
+
+
+    let success =
+    document.getElementById("successResult");
+
+    let error =
+    document.getElementById("errorResult");
+
+
+    success.style.display = "none";
+    error.style.display = "none";
+
+
+    if(number === ""){
+
+        error.style.display = "block";
+
+        error.querySelector("h3").innerText =
+        "⚠️ Enter an ID Number";
+
+        error.querySelector("p").innerText =
+        "Please enter a certificate, award or membership number.";
+
+        return;
+
+    }
+
+
+    /*
+    DEMO RECORDS
+
+    These will later come from the real database.
+    */
+
+
+    const records = {
+
+        "SC-CERT-2026-0001":{
+            name:"Aisha Ibrahim",
+            document:"Success Circle Membership Certificate",
+            date:"August 16, 2026"
+        },
+
+        "SC-AWARD-2026-0001":{
+            name:"Aisha Ibrahim",
+            document:"Community Achievement Award",
+            date:"August 16, 2026"
+        },
+
+        "SC-2026-0001":{
+            name:"Aisha Ibrahim",
+            document:"Success Circle Membership",
+            date:"August 2026"
+        }
+
+    };
+
+
+    if(records[number]){
+
+        let record =
+        records[number];
+
+
+        document.getElementById("resultName")
+        .innerText = record.name;
+
+
+        document.getElementById("resultDocument")
+        .innerText = record.document;
+
+
+        document.getElementById("resultNumber")
+        .innerText = number;
+
+
+        document.getElementById("resultDate")
+        .innerText = record.date;
+
+
+        success.style.display = "block";
+
+    }
+
+    else{
+
+        error.style.display = "block";
+
+        error.querySelector("h3").innerText =
+        "❌ Verification Failed";
+
+        error.querySelector("p").innerText =
+        "We could not find this identification number in the current verification records. Please check the number and try again.";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

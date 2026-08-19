@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Course Details | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero-icon{
+    font-size:65px;
+    margin-bottom:12px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.loading{
+    background:white;
+    padding:40px;
+    text-align:center;
+    border-radius:12px;
+    color:#687386;
+}
+
+.error{
+    display:none;
+    background:#fff1f1;
+    color:#a52a2a;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.course-card{
+    display:none;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.course-title{
+    color:#071b36;
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.description{
+    color:#687386;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.info-box{
+    background:#f5f7fb;
+    padding:18px 10px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.info-box span{
+    display:block;
+    color:#687386;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.info-box strong{
+    color:#071b36;
+    font-size:14px;
+}
+
+.section{
+    margin-top:30px;
+}
+
+.section h2{
+    color:#071b36;
+    margin-bottom:12px;
+}
+
+.section p{
+    color:#687386;
+    line-height:1.7;
+}
+
+.instructor{
+    background:#f5f7fb;
+    padding:16px;
+    border-radius:8px;
+    font-weight:bold;
+    color:#071b36;
+}
+
+.enroll-btn{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    background:#d4af37;
+    color:#071b36;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.back-academy{
+    display:block;
+    margin-top:15px;
+    padding:13px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:700px){
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    .info-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="academy.html" class="back">
+← Academy
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<div id="heroIcon" class="hero-icon">
+📚
+</div>
+
+<h1 id="heroTitle">
+Course Details
+</h1>
+
+<p>
+Success Circle Academy
+</p>
+
+</section>
+
+
+<div class="container">
+
+
+<div id="loading" class="loading">
+⏳ Loading course...
+</div>
+
+
+<div id="error" class="error">
+</div>
+
+
+<div id="courseCard" class="course-card">
+
+
+<h1 id="courseTitle" class="course-title">
+</h1>
+
+
+<p id="courseDescription" class="description">
+</p>
+
+
+<div class="info-grid">
+
+
+<div class="info-box">
+
+<span>
+CATEGORY
+</span>
+
+<strong id="category">
+-
+</strong>
+
+</div>
+
+
+<div class="info-box">
+
+<span>
+LEVEL
+</span>
+
+<strong id="level">
+-
+</strong>
+
+</div>
+
+
+<div class="info-box">
+
+<span>
+DURATION
+</span>
+
+<strong id="duration">
+-
+</strong>
+
+</div>
+
+
+<div class="info-box">
+
+<span>
+LESSONS
+</span>
+
+<strong id="lessons">
+-
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+👨‍🏫 Instructor
+</h2>
+
+<div id="instructor" class="instructor">
+-
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+📚 About This Course
+</h2>
+
+<p id="about">
+-
+</p>
+
+</div>
+
+
+<button
+id="enrollBtn"
+class="enroll-btn"
+>
+🎓 Enroll in This Course
+</button>
+
+
+<a
+href="academy.html"
+class="back-academy"
+>
+← Back to Academy
+</a>
+
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+const client =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/*
+========================================
+GET SAVED COURSE ID
+========================================
+*/
+
+const courseId =
+localStorage.getItem(
+    "successCircleSelectedCourse"
+) ||
+sessionStorage.getItem(
+    "successCircleSelectedCourse"
+);
+
+
+/*
+========================================
+ELEMENTS
+========================================
+*/
+
+const loading =
+document.getElementById("loading");
+
+const errorBox =
+document.getElementById("error");
+
+const courseCard =
+document.getElementById("courseCard");
+
+
+/*
+========================================
+CHECK COURSE ID
+========================================
+*/
+
+if(!courseId){
+
+loading.style.display =
+"none";
+
+errorBox.innerHTML =
+"❌ No Course ID was received.<br><br>Please go back to Academy and select a course again.";
+
+errorBox.style.display =
+"block";
+
+}
+else{
+
+loadCourse();
+
+}
+
+
+/*
+========================================
+LOAD COURSE
+========================================
+*/
+
+async function loadCourse(){
+
+try{
+
+const {
+data:course,
+error
+} =
+await client
+.from("courses")
+.select("*")
+.eq("id",courseId)
+.single();
+
+
+if(error){
+
+throw error;
+
+}
+
+
+if(!course){
+
+throw new Error(
+"Course was not found."
+);
+
+}
+
+
+/*
+DISPLAY
+*/
+
+document.getElementById(
+"heroIcon"
+).textContent =
+course.icon || "📚";
+
+
+document.getElementById(
+"heroTitle"
+).textContent =
+course.title || "Course";
+
+
+document.getElementById(
+"courseTitle"
+).textContent =
+course.title || "Course";
+
+
+document.getElementById(
+"courseDescription"
+).textContent =
+course.description ||
+"Learn valuable skills with Success Circle Academy.";
+
+
+document.getElementById(
+"category"
+).textContent =
+course.category || "Course";
+
+
+document.getElementById(
+"level"
+).textContent =
+course.level || "Beginner";
+
+
+document.getElementById(
+"duration"
+).textContent =
+course.duration || "Flexible";
+
+
+document.getElementById(
+"lessons"
+).textContent =
+course.lessons_count || 0;
+
+
+document.getElementById(
+"instructor"
+).textContent =
+course.instructor ||
+"Success Circle Academy";
+
+
+document.getElementById(
+"about"
+).textContent =
+course.description ||
+"This course will help you develop useful knowledge and practical skills.";
+
+
+loading.style.display =
+"none";
+
+courseCard.style.display =
+"block";
+
+}
+catch(error){
+
+console.error(error);
+
+loading.style.display =
+"none";
+
+errorBox.innerHTML =
+"❌ Unable to load course:<br><br>" +
+escapeHtml(error.message);
+
+errorBox.style.display =
+"block";
+
+}
+
+}
+
+
+/*
+========================================
+ENROLL
+========================================
+*/
+
+document
+.getElementById("enrollBtn")
+.addEventListener(
+"click",
+async function(){
+
+try{
+
+const {
+data:{
+user
+},
+error:userError
+} =
+await client.auth.getUser();
+
+
+if(userError){
+
+throw userError;
+
+}
+
+
+if(!user){
+
+window.location.href =
+"login.html";
+
+return;
+
+}
+
+
+/*
+CHECK ENROLLMENT
+*/
+
+const {
+data:existing,
+error:checkError
+} =
+await client
+.from("enrollments")
+.select("id")
+.eq("user_id",user.id)
+.eq("course_id",courseId);
+
+
+if(checkError){
+
+throw checkError;
+
+}
+
+
+if(existing &&
+existing.length > 0){
+
+alert(
+"✅ You are already enrolled in this course."
+);
+
+return;
+
+}
+
+
+/*
+CREATE ENROLLMENT
+*/
+
+const {
+error:insertError
+} =
+await client
+.from("enrollments")
+.insert({
+
+user_id:user.id,
+
+course_id:courseId,
+
+progress:0
+
+});
+
+
+if(insertError){
+
+throw insertError;
+
+}
+
+
+alert(
+"🎉 You have successfully enrolled in this course!"
+);
+
+}
+catch(error){
+
+alert(
+"❌ Unable to enroll: " +
+error.message
+);
+
+}
+
+});
+
+
+/*
+========================================
+ESCAPE HTML
+========================================
+*/
+
+function escapeHtml(text){
+
+return String(text)
+
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+
+</html>

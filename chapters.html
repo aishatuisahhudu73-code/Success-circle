@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>State & City Chapters | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.7;
+    color:#e5eaf1;
+}
+
+.container{
+    max-width:1150px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.gold{
+    color:#d4af37;
+}
+
+.title p{
+    color:#687386;
+}
+
+.search-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:1px solid #dfe4eb;
+    border-radius:7px;
+    font-size:15px;
+    outline:none;
+}
+
+.states{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.state{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    border-left:4px solid #d4af37;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+.state h3{
+    margin-bottom:10px;
+    color:#071b36;
+}
+
+.state p{
+    color:#687386;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.city{
+    display:inline-block;
+    background:#edf2f7;
+    padding:6px 9px;
+    border-radius:20px;
+    margin:4px 2px;
+    font-size:11px;
+}
+
+.chapter-btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.join{
+    margin-top:50px;
+    background:#071b36;
+    color:white;
+    padding:40px 25px;
+    border-radius:14px;
+    text-align:center;
+}
+
+.join h2{
+    color:#d4af37;
+    margin-bottom:12px;
+}
+
+.join p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.join a{
+    display:inline-block;
+    margin-top:20px;
+    background:#d4af37;
+    color:#071b36;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:850px){
+
+    .states{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .states{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>🌍 State & City Chapters</h1>
+
+<p>
+Connect with Success Circle members across Nigeria
+through state and city chapters.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="title">
+
+<h2>
+Explore <span class="gold">Chapters Across Nigeria</span>
+</h2>
+
+<p>
+Find your state, connect with your city chapter and grow together.
+</p>
+
+</div>
+
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔎 Search your state or city..."
+onkeyup="searchStates()">
+
+</div>
+
+
+<div class="states" id="states">
+
+
+<div class="state">
+<h3>Abia State</h3>
+<p>Available cities:</p>
+<span class="city">Umuahia</span>
+<span class="city">Aba</span>
+<span class="city">Ohafia</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Adamawa State</h3>
+<p>Available cities:</p>
+<span class="city">Yola</span>
+<span class="city">Mubi</span>
+<span class="city">Jimeta</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Akwa Ibom State</h3>
+<p>Available cities:</p>
+<span class="city">Uyo</span>
+<span class="city">Eket</span>
+<span class="city">Ikot Ekpene</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Anambra State</h3>
+<p>Available cities:</p>
+<span class="city">Awka</span>
+<span class="city">Onitsha</span>
+<span class="city">Nnewi</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Bauchi State</h3>
+<p>Available cities:</p>
+<span class="city">Bauchi</span>
+<span class="city">Azare</span>
+<span class="city">Misau</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Bayelsa State</h3>
+<p>Available cities:</p>
+<span class="city">Yenagoa</span>
+<span class="city">Brass</span>
+<span class="city">Ogbia</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Benue State</h3>
+<p>Available cities:</p>
+<span class="city">Makurdi</span>
+<span class="city">Gboko</span>
+<span class="city">Otukpo</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Borno State</h3>
+<p>Available cities:</p>
+<span class="city">Maiduguri</span>
+<span class="city">Biu</span>
+<span class="city">Dikwa</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Cross River State</h3>
+<p>Available cities:</p>
+<span class="city">Calabar</span>
+<span class="city">Ogoja</span>
+<span class="city">Ikom</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Delta State</h3>
+<p>Available cities:</p>
+<span class="city">Asaba</span>
+<span class="city">Warri</span>
+<span class="city">Sapele</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Ebonyi State</h3>
+<p>Available cities:</p>
+<span class="city">Abakaliki</span>
+<span class="city">Afikpo</span>
+<span class="city">Onueke</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Edo State</h3>
+<p>Available cities:</p>
+<span class="city">Benin City</span>
+<span class="city">Auchi</span>
+<span class="city">Ekpoma</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Ekiti State</h3>
+<p>Available cities:</p>
+<span class="city">Ado-Ekiti</span>
+<span class="city">Ikere</span>
+<span class="city">Ijero</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Enugu State</h3>
+<p>Available cities:</p>
+<span class="city">Enugu</span>
+<span class="city">Nsukka</span>
+<span class="city">Oji River</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Gombe State</h3>
+<p>Available cities:</p>
+<span class="city">Gombe</span>
+<span class="city">Kumo</span>
+<span class="city">Billiri</span>
+<span class="city">Kaltungo</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Imo State</h3>
+<p>Available cities:</p>
+<span class="city">Owerri</span>
+<span class="city">Orlu</span>
+<span class="city">Okigwe</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Jigawa State</h3>
+<p>Available cities:</p>
+<span class="city">Dutse</span>
+<span class="city">Hadejia</span>
+<span class="city">Gumel</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Kaduna State</h3>
+<p>Available cities:</p>
+<span class="city">Kaduna</span>
+<span class="city">Zaria</span>
+<span class="city">Kafanchan</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Kano State</h3>
+<p>Available cities:</p>
+<span class="city">Kano</span>
+<span class="city">Wudil</span>
+<span class="city">Gaya</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Katsina State</h3>
+<p>Available cities:</p>
+<span class="city">Katsina</span>
+<span class="city">Daura</span>
+<span class="city">Funtua</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Kebbi State</h3>
+<p>Available cities:</p>
+<span class="city">Birnin Kebbi</span>
+<span class="city">Argungu</span>
+<span class="city">Yauri</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Kogi State</h3>
+<p>Available cities:</p>
+<span class="city">Lokoja</span>
+<span class="city">Okene</span>
+<span class="city">Idah</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Kwara State</h3>
+<p>Available cities:</p>
+<span class="city">Ilorin</span>
+<span class="city">Offa</span>
+<span class="city">Jebba</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Lagos State</h3>
+<p>Available cities:</p>
+<span class="city">Lagos</span>
+<span class="city">Ikeja</span>
+<span class="city">Ikorodu</span>
+<span class="city">Badagry</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Nasarawa State</h3>
+<p>Available cities:</p>
+<span class="city">Lafia</span>
+<span class="city">Keffi</span>
+<span class="city">Karu</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Niger State</h3>
+<p>Available cities:</p>
+<span class="city">Minna</span>
+<span class="city">Suleja</span>
+<span class="city">Bida</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Ogun State</h3>
+<p>Available cities:</p>
+<span class="city">Abeokuta</span>
+<span class="city">Ijebu-Ode</span>
+<span class="city">Sagamu</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Ondo State</h3>
+<p>Available cities:</p>
+<span class="city">Akure</span>
+<span class="city">Ondo</span>
+<span class="city">Owo</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Osun State</h3>
+<p>Available cities:</p>
+<span class="city">Osogbo</span>
+<span class="city">Ile-Ife</span>
+<span class="city">Ilesa</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Oyo State</h3>
+<p>Available cities:</p>
+<span class="city">Ibadan</span>
+<span class="city">Ogbomoso</span>
+<span class="city">Oyo</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Plateau State</h3>
+<p>Available cities:</p>
+<span class="city">Jos</span>
+<span class="city">Bukuru</span>
+<span class="city">Pankshin</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Rivers State</h3>
+<p>Available cities:</p>
+<span class="city">Port Harcourt</span>
+<span class="city">Bonny</span>
+<span class="city">Eleme</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Sokoto State</h3>
+<p>Available cities:</p>
+<span class="city">Sokoto</span>
+<span class="city">Tambuwal</span>
+<span class="city">Wurno</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Taraba State</h3>
+<p>Available cities:</p>
+<span class="city">Jalingo</span>
+<span class="city">Wukari</span>
+<span class="city">Bali</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Yobe State</h3>
+<p>Available cities:</p>
+<span class="city">Damaturu</span>
+<span class="city">Potiskum</span>
+<span class="city">Nguru</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>Zamfara State</h3>
+<p>Available cities:</p>
+<span class="city">Gusau</span>
+<span class="city">Kaura Namoda</span>
+<span class="city">Talata Mafara</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+<div class="state">
+<h3>FCT Abuja</h3>
+<p>Available areas:</p>
+<span class="city">Abuja</span>
+<span class="city">Gwagwalada</span>
+<span class="city">Kubwa</span>
+<span class="city">Bwari</span>
+<a href="#" class="chapter-btn">View Chapter</a>
+</div>
+
+
+</div>
+
+
+<div class="join">
+
+<h2>🌟 Start a Chapter</h2>
+
+<p>
+Don't see your city? Success Circle members can express
+interest in starting a new city chapter. Chapters can help
+members connect, learn and organize activities locally.
+</p>
+
+<a href="registration.html">
+Become a Member
+</a>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+function searchStates(){
+
+    let input =
+    document.getElementById("search").value.toLowerCase();
+
+    let states =
+    document.querySelectorAll(".state");
+
+    states.forEach(function(state){
+
+        let text =
+        state.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            state.style.display = "";
+        }else{
+            state.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

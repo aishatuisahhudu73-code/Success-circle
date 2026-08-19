@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Member Login | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.home-btn{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 16px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:55px 6%;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    line-height:1.6;
+}
+
+.login-container{
+    max-width:480px;
+    margin:55px auto;
+    padding:0 20px;
+}
+
+.login-card{
+    background:white;
+    padding:35px;
+    border-radius:14px;
+    box-shadow:0 7px 25px rgba(0,0,0,.09);
+}
+
+.icon{
+    text-align:center;
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.login-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.login-title h2{
+    color:#071b36;
+    margin-bottom:8px;
+}
+
+.login-title span{
+    color:#d4af37;
+}
+
+.field{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    color:#071b36;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d7dce4;
+    border-radius:7px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#d4af37;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box input{
+    padding-right:70px;
+}
+
+.show-password{
+    position:absolute;
+    right:10px;
+    top:12px;
+    border:none;
+    background:none;
+    color:#071b36;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:5px 0 25px;
+    font-size:14px;
+}
+
+.remember{
+    display:flex;
+    gap:7px;
+    align-items:center;
+}
+
+.remember input{
+    width:auto;
+}
+
+.remember label{
+    margin:0;
+    font-weight:normal;
+}
+
+.forgot{
+    color:#071b36;
+    text-decoration:none;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:7px;
+    background:#071b36;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#102d4f;
+}
+
+.login-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.message{
+    display:none;
+    margin-top:20px;
+    padding:14px;
+    border-radius:7px;
+    text-align:center;
+    line-height:1.6;
+}
+
+.success{
+    background:#eaf7ee;
+    color:#24733c;
+}
+
+.error{
+    background:#fff0f0;
+    color:#b42318;
+}
+
+.register{
+    text-align:center;
+    margin-top:25px;
+    color:#555;
+}
+
+.register a{
+    color:#071b36;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.security{
+    margin-top:25px;
+    padding:15px;
+    background:#f5f7fb;
+    border-radius:8px;
+    text-align:center;
+    font-size:13px;
+    color:#666;
+    line-height:1.6;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 6%;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:550px){
+
+    .login-card{
+        padding:25px 20px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .options{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="index.html" class="home-btn">
+← Home
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Member Login</h1>
+
+<p>
+Access your Success Circle member account.
+</p>
+
+</section>
+
+
+<div class="login-container">
+
+<div class="login-card">
+
+<div class="icon">
+🔐
+</div>
+
+<div class="login-title">
+
+<h2>Welcome <span>Back</span></h2>
+
+<p>
+Login to continue to your member area.
+</p>
+
+</div>
+
+
+<form id="loginForm">
+
+<div class="field">
+
+<label for="email">
+Email Address
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email address"
+required
+>
+
+</div>
+
+
+<div class="field">
+
+<label for="password">
+Password
+</label>
+
+<div class="password-box">
+
+<input
+type="password"
+id="password"
+placeholder="Enter your password"
+required
+>
+
+<button
+type="button"
+class="show-password"
+id="showPassword"
+>
+Show
+</button>
+
+</div>
+
+</div>
+
+
+<div class="options">
+
+<div class="remember">
+
+<input
+type="checkbox"
+id="remember"
+>
+
+<label for="remember">
+Remember me
+</label>
+
+</div>
+
+<a href="#" class="forgot" id="forgotPassword">
+Forgot Password?
+</a>
+
+</div>
+
+
+<button
+type="submit"
+class="login-btn"
+id="loginBtn"
+>
+🔐 Login
+</button>
+
+
+<div
+class="message success"
+id="successMessage"
+>
+</div>
+
+
+<div
+class="message error"
+id="errorMessage"
+>
+</div>
+
+</form>
+
+
+<div class="register">
+
+Don't have an account?
+
+<a href="registration.html">
+Register Now
+</a>
+
+</div>
+
+
+<div class="security">
+
+🔒 Your login is secured by Supabase Authentication.
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/*
+==================================================
+SUCCESS CIRCLE LOGIN
+==================================================
+*/
+
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+
+const { createClient } = supabase;
+
+
+const client =
+createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/*
+==================================================
+ELEMENTS
+==================================================
+*/
+
+const loginForm =
+document.getElementById("loginForm");
+
+const loginBtn =
+document.getElementById("loginBtn");
+
+const password =
+document.getElementById("password");
+
+const showPassword =
+document.getElementById("showPassword");
+
+const successMessage =
+document.getElementById("successMessage");
+
+const errorMessage =
+document.getElementById("errorMessage");
+
+const forgotPassword =
+document.getElementById("forgotPassword");
+
+
+/*
+==================================================
+SHOW / HIDE PASSWORD
+==================================================
+*/
+
+showPassword.addEventListener(
+"click",
+function(){
+
+if(password.type === "password"){
+
+password.type = "text";
+
+showPassword.textContent =
+"Hide";
+
+}else{
+
+password.type = "password";
+
+showPassword.textContent =
+"Show";
+
+}
+
+});
+
+
+/*
+==================================================
+LOGIN
+==================================================
+*/
+
+loginForm.addEventListener(
+"submit",
+async function(event){
+
+event.preventDefault();
+
+
+successMessage.style.display =
+"none";
+
+errorMessage.style.display =
+"none";
+
+
+const email =
+document
+.getElementById("email")
+.value
+.trim();
+
+
+const passwordValue =
+password.value;
+
+
+if(!email){
+
+showError(
+"❌ Please enter your email address."
+);
+
+return;
+
+}
+
+
+if(!passwordValue){
+
+showError(
+"❌ Please enter your password."
+);
+
+return;
+
+}
+
+
+loginBtn.disabled =
+true;
+
+loginBtn.textContent =
+"⏳ Logging in...";
+
+
+try{
+
+
+/*
+==================================================
+SUPABASE LOGIN
+==================================================
+*/
+
+const {
+data,
+error
+} =
+await client.auth.signInWithPassword({
+
+email:
+email,
+
+password:
+passwordValue
+
+});
+
+
+if(error){
+
+throw error;
+
+}
+
+
+if(!data.user){
+
+throw new Error(
+"Login failed. Please try again."
+);
+
+}
+
+
+/*
+==================================================
+LOGIN SUCCESS
+==================================================
+*/
+
+successMessage.innerHTML =
+
+"🎉 <strong>Login Successful!</strong><br><br>" +
+
+"Welcome back!<br><br>" +
+
+"Redirecting to your Member Dashboard...";
+
+
+successMessage.style.display =
+"block";
+
+
+/*
+==================================================
+REMEMBER ME
+==================================================
+*/
+
+const remember =
+document.getElementById("remember").checked;
+
+
+if(remember){
+
+localStorage.setItem(
+"successCircleRemember",
+"true"
+);
+
+}
+
+
+/*
+==================================================
+REDIRECT
+==================================================
+*/
+
+setTimeout(function(){
+
+window.location.href =
+"dashboard.html";
+
+},1500);
+
+
+}
+catch(error){
+
+console.error(error);
+
+
+let errorText =
+error.message ||
+"Login failed. Please try again.";
+
+
+if(
+errorText
+.toLowerCase()
+.includes("invalid login credentials")
+){
+
+errorText =
+"❌ Incorrect email or password.";
+
+}
+
+
+if(
+errorText
+.toLowerCase()
+.includes("email not confirmed")
+){
+
+errorText =
+"📧 Please confirm your email first. Check your inbox for the Supabase confirmation email.";
+
+}
+
+
+showError(
+errorText
+);
+
+}
+finally{
+
+loginBtn.disabled =
+false;
+
+loginBtn.textContent =
+"🔐 Login";
+
+}
+
+});
+
+
+/*
+==================================================
+ERROR MESSAGE
+==================================================
+*/
+
+function showError(message){
+
+errorMessage.innerHTML =
+message;
+
+errorMessage.style.display =
+"block";
+
+errorMessage.scrollIntoView({
+
+behavior:
+"smooth",
+
+block:
+"center"
+
+});
+
+}
+
+
+/*
+==================================================
+FORGOT PASSWORD
+==================================================
+*/
+
+forgotPassword.addEventListener(
+"click",
+async function(event){
+
+event.preventDefault();
+
+
+const email =
+document
+.getElementById("email")
+.value
+.trim();
+
+
+if(!email){
+
+showError(
+"📧 Please enter your email address first, then click Forgot Password."
+);
+
+return;
+
+}
+
+
+try{
+
+
+const {
+error
+} =
+await client.auth.resetPasswordForEmail(
+email,
+{
+redirectTo:
+window.location.origin +
+"/reset-password.html"
+}
+);
+
+
+if(error){
+
+throw error;
+
+}
+
+
+successMessage.innerHTML =
+
+"📧 Password reset link has been sent to <strong>" +
+email +
+"</strong>.<br><br>" +
+
+"Please check your email.";
+
+
+successMessage.style.display =
+"block";
+
+
+}
+catch(error){
+
+showError(
+"❌ " +
+(error.message ||
+"Could not send password reset email.")
+);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Enrollments | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#071b36;
+    color:white;
+    padding:25px 18px;
+    overflow-y:auto;
+    transition:.3s;
+    z-index:1000;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.admin-label{
+    text-align:center;
+    color:#b9c3d0;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.nav a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:13px 15px;
+    margin-bottom:7px;
+    border-radius:7px;
+    font-size:14px;
+}
+
+.nav a:hover,
+.nav a.active{
+    background:#102d4f;
+    color:#d4af37;
+}
+
+.logout{
+    margin-top:25px;
+    border:1px solid #d4af37;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+/* TOPBAR */
+
+.topbar{
+    background:white;
+    padding:18px 5%;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.topbar h1{
+    color:#071b36;
+    font-size:24px;
+}
+
+.mobile-menu{
+    display:none;
+    background:#071b36;
+    color:white;
+    border:none;
+    padding:9px 12px;
+    border-radius:6px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* CONTENT */
+
+.content{
+    padding:35px 5%;
+}
+
+.intro{
+    background:#102d4f;
+    color:white;
+    padding:30px;
+    border-radius:14px;
+    margin-bottom:30px;
+}
+
+.intro h2{
+    color:#d4af37;
+    margin-bottom:8px;
+}
+
+.intro p{
+    color:#e5eaf0;
+    line-height:1.6;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+}
+
+.stat-icon{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.stat h3{
+    font-size:27px;
+    color:#071b36;
+    margin-bottom:5px;
+}
+
+.stat p{
+    color:#697386;
+    font-size:14px;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    margin-bottom:25px;
+}
+
+.search-box label{
+    display:block;
+    color:#071b36;
+    font-weight:bold;
+    margin-bottom:9px;
+}
+
+.search-box input{
+    width:100%;
+    padding:13px;
+    border:1px solid #d9dee7;
+    border-radius:7px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-box input:focus{
+    border-color:#d4af37;
+}
+
+/* TABLE */
+
+.table-container{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    overflow:hidden;
+}
+
+.table-header{
+    padding:20px;
+    border-bottom:1px solid #edf0f5;
+}
+
+.table-header h2{
+    color:#071b36;
+    font-size:19px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+th{
+    background:#071b36;
+    color:white;
+    text-align:left;
+    padding:15px;
+    font-size:13px;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #edf0f5;
+    font-size:13px;
+    color:#4e596b;
+}
+
+tr:hover td{
+    background:#fafbfc;
+}
+
+.member-name,
+.course-name{
+    font-weight:bold;
+    color:#071b36;
+}
+
+/* BADGES */
+
+.badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.active{
+    background:#e8f7ee;
+    color:#16803c;
+}
+
+.completed{
+    background:#fff5d6;
+    color:#7b5d10;
+}
+
+.pending{
+    background:#eef3f9;
+    color:#526174;
+}
+
+/* PROGRESS */
+
+.progress-wrap{
+    min-width:100px;
+}
+
+.progress-bar{
+    width:100%;
+    height:7px;
+    background:#e7ebf1;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    background:#d4af37;
+    border-radius:20px;
+}
+
+.progress-text{
+    font-size:11px;
+    margin-top:5px;
+    color:#697386;
+}
+
+/* LOADING */
+
+.loading{
+    text-align:center;
+    padding:50px;
+    color:#697386;
+    font-weight:bold;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:55px 25px;
+    color:#697386;
+}
+
+.empty-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.empty h2{
+    color:#071b36;
+    margin-bottom:10px;
+}
+
+.empty p{
+    line-height:1.6;
+}
+
+/* ERROR */
+
+.error{
+    display:none;
+    margin:20px;
+    padding:18px;
+    border-radius:8px;
+    background:#fff0f0;
+    color:#a33;
+    text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:8px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        transform:translateX(-100%);
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .topbar h1{
+        font-size:19px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<div class="admin-label">
+⚙️ ADMIN PANEL
+</div>
+
+<nav class="nav">
+
+<a href="admin-dashboard.html">
+🏠 Dashboard
+</a>
+
+<a href="members.html">
+👥 Members
+</a>
+
+<a href="courses.html">
+📚 Courses
+</a>
+
+<a href="enrollments.html" class="active">
+📝 Enrollments
+</a>
+
+<a href="certificates.html">
+📜 Certificates
+</a>
+
+<a href="awards.html">
+🏆 Awards
+</a>
+
+<a href="announcements.html">
+📢 Announcements
+</a>
+
+<a href="statistics.html">
+📊 Statistics
+</a>
+
+<a href="dashboard.html">
+👤 Member Dashboard
+</a>
+
+<a href="#" class="logout" onclick="logout()">
+🚪 Logout
+</a>
+
+</nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+<button
+class="mobile-menu"
+onclick="toggleSidebar()">
+☰
+</button>
+
+<h1>
+📝 Enrollments
+</h1>
+
+</header>
+
+
+<div class="content">
+
+<section class="intro">
+
+<h2>
+Course Enrollments
+</h2>
+
+<p>
+Monitor members enrolled in Success Circle training programs,
+their progress and completion status.
+</p>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat">
+
+<div class="stat-icon">
+📝
+</div>
+
+<h3 id="totalEnrollments">
+0
+</h3>
+
+<p>
+Total Enrollments
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+📖
+</div>
+
+<h3 id="activeEnrollments">
+0
+</h3>
+
+<p>
+Active Enrollments
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+✅
+</div>
+
+<h3 id="completedEnrollments">
+0
+</h3>
+
+<p>
+Completed
+</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+⏳
+</div>
+
+<h3 id="pendingEnrollments">
+0
+</h3>
+
+<p>
+Pending
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="search-box">
+
+<label for="searchInput">
+🔎 Search Enrollments
+</label>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search by member, email or course..."
+oninput="searchEnrollments()">
+
+</section>
+
+
+<!-- TABLE -->
+
+<section class="table-container">
+
+<div class="table-header">
+
+<h2>
+Registered Enrollments
+</h2>
+
+</div>
+
+
+<div id="loading" class="loading">
+Loading enrollments...
+</div>
+
+
+<div id="errorState" class="error">
+Unable to load enrollments.
+</div>
+
+
+<div class="table-wrapper">
+
+<table id="enrollmentsTable" style="display:none;">
+
+<thead>
+
+<tr>
+
+<th>
+#
+</th>
+
+<th>
+Member
+</th>
+
+<th>
+Email
+</th>
+
+<th>
+Course
+</th>
+
+<th>
+Enrolled
+</th>
+
+<th>
+Progress
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="enrollmentsBody">
+</tbody>
+
+</table>
+
+</div>
+
+
+<div id="emptyState" class="empty" style="display:none;">
+
+<div class="empty-icon">
+📝
+</div>
+
+<h2>
+No Enrollments Yet
+</h2>
+
+<p>
+Course enrollments will appear here when members join a program.
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+/* ================================
+   SUPABASE
+================================ */
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* ================================
+   DATA
+================================ */
+
+let allEnrollments = [];
+
+
+/* ================================
+   LOAD ENROLLMENTS
+================================ */
+
+async function loadEnrollments(){
+
+    const loading =
+    document.getElementById("loading");
+
+    const table =
+    document.getElementById("enrollmentsTable");
+
+    const empty =
+    document.getElementById("emptyState");
+
+    const error =
+    document.getElementById("errorState");
+
+
+    try{
+
+        const {
+            data:userData,
+            error:userError
+        } =
+        await supabaseClient.auth.getUser();
+
+
+        if(userError){
+
+            throw userError;
+
+        }
+
+
+        if(!userData.user){
+
+            throw new Error(
+                "Please login to access the admin area."
+            );
+
+        }
+
+
+        /*
+        We are intentionally not querying
+        the enrollments table yet.
+
+        This prevents errors while we confirm
+        the exact column names in the database.
+        */
+
+
+        loading.style.display="none";
+
+        empty.style.display="block";
+
+        updateStats([]);
+
+    }
+
+    catch(errorObject){
+
+        console.error(
+            "Enrollment Error:",
+            errorObject
+        );
+
+        loading.style.display="none";
+
+        error.style.display="block";
+
+        error.textContent =
+        errorObject.message ||
+        "Unable to load enrollments.";
+
+    }
+
+}
+
+
+/* ================================
+   UPDATE STATS
+================================ */
+
+function updateStats(data){
+
+    const total =
+    data.length;
+
+    const completed =
+    data.filter(item =>
+        String(
+            item.status || ""
+        ).toLowerCase()
+        === "completed"
+    ).length;
+
+    const active =
+    data.filter(item =>
+        String(
+            item.status || ""
+        ).toLowerCase()
+        === "active"
+    ).length;
+
+    const pending =
+    data.filter(item =>
+        String(
+            item.status || ""
+        ).toLowerCase()
+        === "pending"
+    ).length;
+
+
+    document.getElementById(
+        "totalEnrollments"
+    ).textContent =
+    total;
+
+
+    document.getElementById(
+        "activeEnrollments"
+    ).textContent =
+    active;
+
+
+    document.getElementById(
+        "completedEnrollments"
+    ).textContent =
+    completed;
+
+
+    document.getElementById(
+        "pendingEnrollments"
+    ).textContent =
+    pending;
+
+}
+
+
+/* ================================
+   RENDER ENROLLMENTS
+================================ */
+
+function renderEnrollments(data){
+
+    const table =
+    document.getElementById(
+        "enrollmentsTable"
+    );
+
+    const body =
+    document.getElementById(
+        "enrollmentsBody"
+    );
+
+    const empty =
+    document.getElementById(
+        "emptyState"
+    );
+
+
+    body.innerHTML="";
+
+
+    if(!data || data.length===0){
+
+        table.style.display="none";
+
+        empty.style.display="block";
+
+        updateStats([]);
+
+        return;
+
+    }
+
+
+    empty.style.display="none";
+
+    table.style.display="table";
+
+
+    data.forEach(
+    (item,index)=>{
+
+        const row =
+        document.createElement("tr");
+
+
+        const member =
+        item.member_name ||
+        item.full_name ||
+        item.name ||
+        "Member";
+
+
+        const email =
+        item.email ||
+        "Not available";
+
+
+        const course =
+        item.course_title ||
+        item.course_name ||
+        "Course";
+
+
+        const enrolled =
+        item.created_at
+        ?
+        new Date(
+            item.created_at
+        ).toLocaleDateString(
+            "en-US",
+            {
+                year:"numeric",
+                month:"short",
+                day:"numeric"
+            }
+        )
+        :
+        "Not specified";
+
+
+        let progress =
+        Number(
+            item.progress || 0
+        );
+
+
+        if(progress < 0){
+            progress=0;
+        }
+
+        if(progress > 100){
+            progress=100;
+        }
+
+
+        const status =
+        String(
+            item.status ||
+            "pending"
+        ).toLowerCase();
+
+
+        let statusClass =
+        "pending";
+
+
+        if(status==="active"){
+            statusClass="active";
+        }
+
+        if(status==="completed"){
+            statusClass="completed";
+        }
+
+
+        row.innerHTML=`
+
+            <td>
+                ${index+1}
+            </td>
+
+            <td class="member-name">
+                ${escapeHTML(member)}
+            </td>
+
+            <td>
+                ${escapeHTML(email)}
+            </td>
+
+            <td class="course-name">
+                ${escapeHTML(course)}
+            </td>
+
+            <td>
+                ${enrolled}
+            </td>
+
+            <td>
+
+                <div class="progress-wrap">
+
+                    <div class="progress-bar">
+
+                        <div
+                        class="progress-fill"
+                        style="width:${progress}%">
+                        </div>
+
+                    </div>
+
+                    <div class="progress-text">
+                        ${progress}% complete
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td>
+
+                <span class="badge ${statusClass}">
+                    ${escapeHTML(
+                        status.toUpperCase()
+                    )}
+                </span>
+
+            </td>
+
+        `;
+
+
+        body.appendChild(row);
+
+    });
+
+
+    updateStats(data);
+
+}
+
+
+/* ================================
+   SEARCH
+================================ */
+
+function searchEnrollments(){
+
+    const search =
+    document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase()
+    .trim();
+
+
+    if(!search){
+
+        renderEnrollments(
+            allEnrollments
+        );
+
+        return;
+
+    }
+
+
+    const filtered =
+    allEnrollments.filter(item=>{
+
+        const member =
+        (
+            item.member_name ||
+            item.full_name ||
+            item.name ||
+            ""
+        ).toLowerCase();
+
+
+        const email =
+        (
+            item.email ||
+            ""
+        ).toLowerCase();
+
+
+        const course =
+        (
+            item.course_title ||
+            item.course_name ||
+            ""
+        ).toLowerCase();
+
+
+        return (
+            member.includes(search) ||
+            email.includes(search) ||
+            course.includes(search)
+        );
+
+    });
+
+
+    renderEnrollments(filtered);
+
+}
+
+
+/* ================================
+   SECURITY
+================================ */
+
+function escapeHTML(value){
+
+    const div =
+    document.createElement("div");
+
+    div.textContent =
+    value ?? "";
+
+    return div.innerHTML;
+
+}
+
+
+/* ================================
+   SIDEBAR
+================================ */
+
+function toggleSidebar(){
+
+    document
+    .getElementById("sidebar")
+    .classList
+    .toggle("open");
+
+}
+
+
+/* ================================
+   LOGOUT
+================================ */
+
+async function logout(){
+
+    if(
+        !confirm(
+            "Are you sure you want to logout?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    await supabaseClient.auth.signOut();
+
+    window.location.href =
+    "login.html";
+
+}
+
+
+/* ================================
+   START
+================================ */
+
+loadEnrollments();
+
+</script>
+
+</body>
+</html>

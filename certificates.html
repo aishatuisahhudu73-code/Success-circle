@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Certificates | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:55px 6%;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.container{
+    max-width:1100px;
+    margin:45px auto;
+    padding:0 20px;
+}
+
+.intro{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 35px;
+}
+
+.intro h2{
+    color:#071b36;
+    margin-bottom:10px;
+}
+
+.intro span{
+    color:#d4af37;
+}
+
+.certificates{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.certificate{
+    background:white;
+    padding:28px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.certificate-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.certificate-icon{
+    font-size:42px;
+}
+
+.badge{
+    background:#fff5d6;
+    color:#7b5d10;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.certificate h3{
+    color:#071b36;
+    margin-bottom:10px;
+}
+
+.certificate p{
+    color:#697386;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.certificate-id{
+    margin-top:18px;
+    padding:12px;
+    background:#f5f7fb;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.issued{
+    margin-top:10px;
+    color:#697386;
+    font-size:13px;
+}
+
+.status{
+    margin-top:15px;
+    color:#16803c;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.verify-btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:10px 16px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.loading{
+    text-align:center;
+    padding:40px;
+    color:#697386;
+    font-weight:bold;
+}
+
+.empty{
+    text-align:center;
+    background:white;
+    padding:45px 25px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.07);
+    margin-top:25px;
+}
+
+.empty-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.empty h2{
+    color:#071b36;
+    margin-bottom:10px;
+}
+
+.empty p{
+    color:#697386;
+    line-height:1.6;
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 20px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.error{
+    text-align:center;
+    background:#fff0f0;
+    color:#a33;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 6%;
+    margin-top:55px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:700px){
+
+    .certificates{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>📜 Certificates</h1>
+
+<p>
+View and manage your Success Circle certificates.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="intro">
+
+<h2>
+Your <span>Achievements</span>
+</h2>
+
+<p>
+Certificates earned through Success Circle programs,
+training and recognized activities will appear here.
+</p>
+
+</div>
+
+
+<div id="loading" class="loading">
+Loading your certificates...
+</div>
+
+
+<div id="certificatesContainer" class="certificates"></div>
+
+
+<div id="emptyState" class="empty" style="display:none;">
+
+<div class="empty-icon">
+📜
+</div>
+
+<h2>
+No Certificates Yet
+</h2>
+
+<p>
+Your certificates will appear here when you complete
+eligible programs or activities.
+</p>
+
+<div class="actions">
+
+<a href="dashboard.html" class="btn">
+← Dashboard
+</a>
+
+</div>
+
+</div>
+
+
+<div id="errorState" class="error" style="display:none;">
+
+Unable to load certificates.
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* ================================
+   SUPABASE
+================================ */
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* ================================
+   LOAD CERTIFICATES
+================================ */
+
+async function loadCertificates(){
+
+    const loading =
+    document.getElementById("loading");
+
+    const container =
+    document.getElementById("certificatesContainer");
+
+    const emptyState =
+    document.getElementById("emptyState");
+
+    const errorState =
+    document.getElementById("errorState");
+
+
+    try{
+
+        const {
+            data,
+            error
+        } =
+        await supabaseClient.auth.getUser();
+
+
+        if(error){
+            throw error;
+        }
+
+
+        const user = data.user;
+
+
+        if(!user){
+
+            loading.style.display="none";
+
+            container.innerHTML=`
+
+                <div class="empty"
+                style="grid-column:1/-1;">
+
+                    <div class="empty-icon">
+                    🔐
+                    </div>
+
+                    <h2>
+                    Login Required
+                    </h2>
+
+                    <p>
+                    Please login to view your certificates.
+                    </p>
+
+                    <div class="actions">
+
+                        <a
+                        href="login.html"
+                        class="btn">
+
+                        Login
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        const result =
+        await supabaseClient
+        .from("certificates")
+        .select("*")
+        .eq("user_id",user.id)
+        .order("created_at",{ascending:false});
+
+
+        if(result.error){
+
+            throw result.error;
+
+        }
+
+
+        const certificates =
+        result.data;
+
+
+        loading.style.display="none";
+
+
+        if(!certificates ||
+           certificates.length===0){
+
+            emptyState.style.display="block";
+
+            return;
+
+        }
+
+
+        container.innerHTML="";
+
+
+        certificates.forEach(
+        certificate=>{
+
+
+            const card =
+            document.createElement("div");
+
+
+            card.className="certificate";
+
+
+            const issued =
+            certificate.issued_date
+            ?
+            new Date(
+                certificate.issued_date
+            ).toLocaleDateString(
+                "en-US",
+                {
+                    year:"numeric",
+                    month:"long",
+                    day:"numeric"
+                }
+            )
+            :
+            "Not specified";
+
+
+            card.innerHTML=`
+
+                <div class="certificate-top">
+
+                    <div class="certificate-icon">
+                    📜
+                    </div>
+
+                    <div class="badge">
+
+                    ${(certificate.status || "active")
+                    .toUpperCase()}
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+
+                ${escapeHTML(
+                    certificate.title
+                )}
+
+                </h3>
+
+
+                <p>
+
+                ${escapeHTML(
+                    certificate.description ||
+                    "Success Circle Certificate"
+                )}
+
+                </p>
+
+
+                <div class="certificate-id">
+
+                    <strong>
+                    Certificate ID:
+                    </strong>
+
+                    <br>
+
+                    ${escapeHTML(
+                        certificate.certificate_id
+                    )}
+
+                </div>
+
+
+                <div class="issued">
+
+                    <strong>
+                    Issued:
+                    </strong>
+
+                    ${issued}
+
+                </div>
+
+
+                <div class="status">
+
+                    ✓ Certificate Status:
+                    ${escapeHTML(
+                        certificate.status || "active"
+                    )}
+
+                </div>
+
+
+                <a
+                class="verify-btn"
+                href="certificate-verification.html?id=${encodeURIComponent(
+                    certificate.certificate_id
+                )}">
+
+                🔍 View / Verify Certificate
+
+                </a>
+
+            `;
+
+
+            container.appendChild(card);
+
+        });
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Certificate Error:",
+            error
+        );
+
+
+        loading.style.display="none";
+
+        errorState.style.display="block";
+
+        errorState.innerHTML =
+        "Unable to load certificates: " +
+        escapeHTML(error.message);
+
+    }
+
+}
+
+
+/* ================================
+   SECURITY
+================================ */
+
+function escapeHTML(value){
+
+    const div =
+    document.createElement("div");
+
+    div.textContent =
+    value ?? "";
+
+    return div.innerHTML;
+
+}
+
+
+/* ================================
+   START
+================================ */
+
+loadCertificates();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Community | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+/* HEADER */
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.7;
+    color:#e5eaf1;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1150px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+/* TITLE */
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.gold{
+    color:#d4af37;
+}
+
+.title p{
+    color:#687386;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:1px solid #dfe4eb;
+    border-radius:7px;
+    font-size:15px;
+    outline:none;
+}
+
+/* COMMUNITY STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:35px;
+}
+
+.stat{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+    color:#071b36;
+    margin-bottom:6px;
+}
+
+.stat span{
+    color:#687386;
+    font-size:13px;
+}
+
+/* MEMBERS */
+
+.members{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.member{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.member:hover{
+    transform:translateY(-5px);
+}
+
+.avatar{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:#071b36;
+    color:#d4af37;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.member h3{
+    margin-bottom:7px;
+}
+
+.member .role{
+    color:#d4af37;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.member p{
+    color:#687386;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.tags{
+    margin-top:12px;
+}
+
+.tag{
+    display:inline-block;
+    background:#edf2f7;
+    padding:6px 9px;
+    border-radius:20px;
+    margin:3px;
+    font-size:11px;
+}
+
+.profile-btn{
+    display:block;
+    margin-top:15px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* JOIN */
+
+.join{
+    margin-top:50px;
+    background:#071b36;
+    color:white;
+    padding:40px 25px;
+    border-radius:14px;
+    text-align:center;
+}
+
+.join h2{
+    color:#d4af37;
+    margin-bottom:12px;
+}
+
+.join p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.join a{
+    display:inline-block;
+    margin-top:20px;
+    background:#d4af37;
+    color:#071b36;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .members{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .members{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>👥 Success Circle Community</h1>
+
+<p>
+Connect with members, discover new skills, share ideas,
+build relationships and grow together.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="title">
+
+<h2>
+Meet the <span class="gold">Community</span>
+</h2>
+
+<p>
+Discover members of Success Circle across different
+states, cities and professional fields.
+</p>
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+<strong>250+</strong>
+<span>Members</span>
+</div>
+
+<div class="stat">
+<strong>36+</strong>
+<span>States</span>
+</div>
+
+<div class="stat">
+<strong>100+</strong>
+<span>Skills</span>
+</div>
+
+<div class="stat">
+<strong>50+</strong>
+<span>Active Connections</span>
+</div>
+
+</div>
+
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔎 Search members by name, skill or location..."
+onkeyup="searchMembers()">
+
+</div>
+
+
+<div class="members" id="members">
+
+
+<!-- MEMBER 1 -->
+
+<div class="member">
+
+<div class="avatar">
+AI
+</div>
+
+<h3>Aisha Ibrahim</h3>
+
+<div class="role">
+Graphic Designer
+</div>
+
+<p>
+Gombe State • Gombe
+</p>
+
+<div class="tags">
+
+<span class="tag">Graphic Design</span>
+<span class="tag">Branding</span>
+<span class="tag">Canva</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+<!-- MEMBER 2 -->
+
+<div class="member">
+
+<div class="avatar">
+MU
+</div>
+
+<h3>Musa Umar</h3>
+
+<div class="role">
+Web Developer
+</div>
+
+<p>
+Kano State • Kano
+</p>
+
+<div class="tags">
+
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+<!-- MEMBER 3 -->
+
+<div class="member">
+
+<div class="avatar">
+ZA
+</div>
+
+<h3>Zainab Abdullahi</h3>
+
+<div class="role">
+Content Creator
+</div>
+
+<p>
+Kaduna State • Kaduna
+</p>
+
+<div class="tags">
+
+<span class="tag">Content</span>
+<span class="tag">Social Media</span>
+<span class="tag">Video</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+<!-- MEMBER 4 -->
+
+<div class="member">
+
+<div class="avatar">
+AH
+</div>
+
+<h3>Abdullahi Hassan</h3>
+
+<div class="role">
+Data Analyst
+</div>
+
+<p>
+Bauchi State • Bauchi
+</p>
+
+<div class="tags">
+
+<span class="tag">Excel</span>
+<span class="tag">Data</span>
+<span class="tag">Analytics</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+<!-- MEMBER 5 -->
+
+<div class="member">
+
+<div class="avatar">
+FA
+</div>
+
+<h3>Fatima Aliyu</h3>
+
+<div class="role">
+Digital Marketer
+</div>
+
+<p>
+FCT Abuja • Abuja
+</p>
+
+<div class="tags">
+
+<span class="tag">Marketing</span>
+<span class="tag">Business</span>
+<span class="tag">Sales</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+<!-- MEMBER 6 -->
+
+<div class="member">
+
+<div class="avatar">
+OM
+</div>
+
+<h3>Omar Mohammed</h3>
+
+<div class="role">
+Entrepreneur
+</div>
+
+<p>
+Lagos State • Lagos
+</p>
+
+<div class="tags">
+
+<span class="tag">Business</span>
+<span class="tag">Leadership</span>
+<span class="tag">Startup</span>
+
+</div>
+
+<a href="profile.html" class="profile-btn">
+View Profile
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="join">
+
+<h2>🌟 Become Part of the Community</h2>
+
+<p>
+Join Success Circle and connect with people who are
+learning, building businesses, developing skills and
+creating opportunities.
+</p>
+
+<a href="registration.html">
+Join Success Circle
+</a>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+function searchMembers(){
+
+    let input =
+    document.getElementById("search").value.toLowerCase();
+
+    let members =
+    document.querySelectorAll(".member");
+
+    members.forEach(function(member){
+
+        let text =
+        member.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            member.style.display = "";
+        }else{
+            member.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

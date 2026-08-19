@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Founding Membership | Success Circle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9fc;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #071b36;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            padding: 9px 16px;
+            border-radius: 6px;
+        }
+
+        .hero {
+            background: #102d4f;
+            color: white;
+            text-align: center;
+            padding: 75px 6%;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            color: #d4af37;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        section {
+            padding: 65px 6%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            color: #071b36;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .title span {
+            color: #d4af37;
+        }
+
+        .intro {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .about-box {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .about-box h3 {
+            color: #071b36;
+            margin-bottom: 12px;
+        }
+
+        .benefits {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .benefit {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .benefit h3 {
+            color: #071b36;
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            color: #657080;
+        }
+
+        .dark {
+            background: #071b36;
+            color: white;
+        }
+
+        .dark .title h2 {
+            color: white;
+        }
+
+        .steps {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            gap: 18px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #102d4f;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .number {
+            min-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #d4af37;
+            color: #071b36;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .step h3 {
+            color: #d4af37;
+        }
+
+        .recognition {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .recognition-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .recognition-box h3 {
+            color: #071b36;
+            margin-bottom: 10px;
+        }
+
+        .cta {
+            background: #d4af37;
+            text-align: center;
+            color: #071b36;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 22px;
+            background: #071b36;
+            color: white;
+            padding: 15px 28px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #071b36;
+            color: white;
+            text-align: center;
+            padding: 35px 6%;
+        }
+
+        footer h2 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .benefits {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .recognition {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .step {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SUCCESS CIRCLE
+    </div>
+
+    <a href="index.html" class="home-btn">
+        ← Home
+    </a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        👑
+    </div>
+
+    <h1>Founding Membership</h1>
+
+    <p>
+        Be part of the early community helping to build the future
+        of Success Circle.
+    </p>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section>
+
+    <div class="title">
+
+        <h2>Become a <span>Founding Member</span></h2>
+
+    </div>
+
+    <div class="about-box">
+
+        <h3>What is Founding Membership?</h3>
+
+        <p>
+            Founding Members are individuals who join Success Circle
+            during its early development and contribute to building
+            a strong, supportive and opportunity-driven community.
+        </p>
+
+        <br>
+
+        <p>
+            Founding Membership recognizes early participation,
+            commitment, leadership and contribution to the growth
+            of the Success Circle community.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+
+<section>
+
+    <div class="title">
+
+        <h2>Founding Member <span>Benefits</span></h2>
+
+        <p>
+            Members can benefit from opportunities provided by
+            the Success Circle platform.
+        </p>
+
+    </div>
+
+    <div class="benefits">
+
+        <div class="benefit">
+
+            <div class="benefit-icon">🪪</div>
+
+            <h3>Digital Membership ID</h3>
+
+            <p>
+                Receive a digital membership identification
+                connected to your member profile.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">📜</div>
+
+            <h3>Certificates</h3>
+
+            <p>
+                Eligible members can receive certificates for
+                recognized participation and achievements.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">🏆</div>
+
+            <h3>Recognition</h3>
+
+            <p>
+                Outstanding contributions can be recognized
+                through awards and community recognition.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">📚</div>
+
+            <h3>Success Academy</h3>
+
+            <p>
+                Access learning opportunities, training and
+                digital skills programs.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">🤝</div>
+
+            <h3>Networking</h3>
+
+            <p>
+                Connect with other members and build meaningful
+                professional and community relationships.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">🌱</div>
+
+            <h3>Growth Opportunities</h3>
+
+            <p>
+                Discover opportunities for personal development,
+                skills and community participation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="dark">
+
+    <div class="title">
+
+        <h2>How It <span>Works</span></h2>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="number">1</div>
+
+            <div>
+                <h3>Register</h3>
+                <p>
+                    Complete the Success Circle membership registration.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">2</div>
+
+            <div>
+                <h3>Verification</h3>
+                <p>
+                    Your submitted information can be reviewed
+                    by the Success Circle team.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">3</div>
+
+            <div>
+                <h3>Membership</h3>
+                <p>
+                    Approved members receive access to their
+                    membership profile.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">4</div>
+
+            <div>
+                <h3>Participate & Grow</h3>
+                <p>
+                    Participate in learning, events, community
+                    activities and opportunities.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECOGNITION -->
+
+<section>
+
+    <div class="title">
+
+        <h2>Member <span>Recognition</span></h2>
+
+    </div>
+
+    <div class="recognition">
+
+        <div class="recognition-box">
+
+            <h3>🌟 Active Participation</h3>
+
+            <p>
+                Members who actively participate in Success Circle
+                programs and community activities can receive
+                recognition.
+            </p>
+
+        </div>
+
+
+        <div class="recognition-box">
+
+            <h3>🏆 Outstanding Contribution</h3>
+
+            <p>
+                Members who make meaningful contributions to the
+                community may be considered for awards.
+            </p>
+
+        </div>
+
+
+        <div class="recognition-box">
+
+            <h3>👑 Leadership</h3>
+
+            <p>
+                Dedicated members may have opportunities to take
+                leadership responsibilities within chapters and
+                community activities.
+            </p>
+
+        </div>
+
+
+        <div class="recognition-box">
+
+            <h3>📚 Learning Achievement</h3>
+
+            <p>
+                Members who complete selected learning programs
+                may receive certificates of completion.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>Ready to Join Success Circle?</h2>
+
+    <p>
+        Take the first step and become part of the community.
+    </p>
+
+    <a href="registration.html" class="apply-btn">
+        APPLY FOR MEMBERSHIP
+    </a>
+
+</section>
+
+
+<footer>
+
+    <h2>SUCCESS CIRCLE</h2>
+
+    <p>
+        Empowering People. Building Skills. Creating Opportunities.
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Success Circle. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

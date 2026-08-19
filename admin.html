@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:245px;
+    height:100vh;
+    background:#071b36;
+    padding:25px 18px;
+    color:white;
+    overflow-y:auto;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.admin-label{
+    text-align:center;
+    color:#b9c3d0;
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.menu a{
+    display:block;
+    color:#e5eaf1;
+    text-decoration:none;
+    padding:13px 14px;
+    border-radius:7px;
+    margin-bottom:7px;
+    font-size:14px;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#102d4f;
+    color:#d4af37;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    padding:25px;
+}
+
+/* TOPBAR */
+
+.topbar{
+    background:white;
+    padding:18px 22px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+    margin-bottom:25px;
+}
+
+.topbar h1{
+    font-size:22px;
+}
+
+.admin-info{
+    color:#687386;
+    font-size:13px;
+}
+
+/* STATISTICS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+.stat-icon{
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.stat strong{
+    display:block;
+    font-size:27px;
+    margin-bottom:6px;
+}
+
+.stat span{
+    color:#687386;
+    font-size:13px;
+}
+
+/* SECTIONS */
+
+.section-title{
+    margin:30px 0 15px;
+}
+
+.section-title h2{
+    font-size:20px;
+}
+
+/* QUICK ACTIONS */
+
+.actions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.action{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#071b36;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.action:hover{
+    transform:translateY(-4px);
+}
+
+.action-icon{
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.action h3{
+    font-size:15px;
+    margin-bottom:6px;
+}
+
+.action p{
+    color:#687386;
+    font-size:12px;
+    line-height:1.5;
+}
+
+/* RECENT MEMBERS */
+
+.table-box{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,
+td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #edf0f4;
+    font-size:13px;
+}
+
+th{
+    background:#f7f9fc;
+    color:#071b36;
+}
+
+td{
+    color:#586678;
+}
+
+.status{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.active{
+    background:#e7f7ed;
+    color:#18864b;
+}
+
+.pending{
+    background:#fff4d6;
+    color:#946b00;
+}
+
+/* ACTIVITY */
+
+.activity{
+    background:white;
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+.activity-item{
+    display:flex;
+    gap:14px;
+    padding:15px 0;
+    border-bottom:1px solid #edf0f4;
+}
+
+.activity-item:last-child{
+    border-bottom:none;
+}
+
+.activity-icon{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#edf2f7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.activity-item p{
+    font-size:13px;
+    line-height:1.5;
+}
+
+.activity-item span{
+    display:block;
+    color:#687386;
+    font-size:11px;
+    margin-top:4px;
+}
+
+/* MOBILE */
+
+.mobile-menu{
+    display:none;
+}
+
+@media(max-width:1000px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .actions{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .actions{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+    }
+
+}
+
+@media(max-width:450px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<div class="admin-label">
+👑 ADMIN PANEL
+</div>
+
+
+<nav class="menu">
+
+<a href="admin.html" class="active">
+🏠 Dashboard
+</a>
+
+<a href="community.html">
+👥 Members
+</a>
+
+<a href="announcements.html">
+📢 Announcements
+</a>
+
+<a href="academy.html">
+📚 Academy
+</a>
+
+<a href="events.html">
+📅 Events
+</a>
+
+<a href="chapters.html">
+🌍 Chapters
+</a>
+
+<a href="certificates.html">
+📜 Certificates
+</a>
+
+<a href="awards.html">
+🏆 Awards
+</a>
+
+<a href="#">
+📊 Statistics
+</a>
+
+<a href="dashboard.html">
+↩ Member Dashboard
+</a>
+
+</nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+<div class="topbar">
+
+<h1>Admin Dashboard</h1>
+
+<div class="admin-info">
+Welcome, Administrator 👑
+</div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+
+<div class="stat">
+
+<div class="stat-icon">
+👥
+</div>
+
+<strong>250+</strong>
+
+<span>Total Members</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🟢
+</div>
+
+<strong>218</strong>
+
+<span>Active Members</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+📚
+</div>
+
+<strong>96</strong>
+
+<span>Academy Students</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+📜
+</div>
+
+<strong>74</strong>
+
+<span>Certificates</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🏆
+</div>
+
+<strong>18</strong>
+
+<span>Awards</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+📅
+</div>
+
+<strong>12</strong>
+
+<span>Events</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+🌍
+</div>
+
+<strong>36+</strong>
+
+<span>States</span>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">
+📢
+</div>
+
+<strong>24</strong>
+
+<span>Announcements</span>
+
+</div>
+
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="section-title">
+
+<h2>⚡ Quick Actions</h2>
+
+</div>
+
+
+<div class="actions">
+
+
+<a href="community.html" class="action">
+
+<div class="action-icon">
+👥
+</div>
+
+<h3>Manage Members</h3>
+
+<p>
+View and manage Success Circle members.
+</p>
+
+</a>
+
+
+<a href="announcements.html" class="action">
+
+<div class="action-icon">
+📢
+</div>
+
+<h3>Post Announcement</h3>
+
+<p>
+Share important updates with members.
+</p>
+
+</a>
+
+
+<a href="events.html" class="action">
+
+<div class="action-icon">
+📅
+</div>
+
+<h3>Manage Events</h3>
+
+<p>
+Create and manage community events.
+</p>
+
+</a>
+
+
+<a href="chapters.html" class="action">
+
+<div class="action-icon">
+🌍
+</div>
+
+<h3>Manage Chapters</h3>
+
+<p>
+Manage state and city chapters.
+</p>
+
+</a>
+
+
+</div>
+
+
+<!-- RECENT MEMBERS -->
+
+<div class="section-title">
+
+<h2>👥 Recent Members</h2>
+
+</div>
+
+
+<div class="table-box">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Location</th>
+<th>Profession</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr>
+
+<td>Aisha Ibrahim</td>
+
+<td>Gombe</td>
+
+<td>Graphic Designer</td>
+
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Musa Umar</td>
+
+<td>Kano</td>
+
+<td>Web Developer</td>
+
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Zainab Abdullahi</td>
+
+<td>Kaduna</td>
+
+<td>Content Creator</td>
+
+<td>
+<span class="status pending">
+Pending
+</span>
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Abdullahi Hassan</td>
+
+<td>Bauchi</td>
+
+<td>Data Analyst</td>
+
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- RECENT ACTIVITY -->
+
+<div class="section-title">
+
+<h2>🔔 Recent Activity</h2>
+
+</div>
+
+
+<div class="activity">
+
+
+<div class="activity-item">
+
+<div class="activity-icon">
+👤
+</div>
+
+<div>
+
+<p>
+<strong>A new member registered</strong>
+</p>
+
+<span>
+Aisha Ibrahim • Recently
+</span>
+
+</div>
+
+</div>
+
+
+<div class="activity-item">
+
+<div class="activity-icon">
+📢
+</div>
+
+<div>
+
+<p>
+<strong>New announcement published</strong>
+</p>
+
+<span>
+Success Circle Academy Update
+</span>
+
+</div>
+
+</div>
+
+
+<div class="activity-item">
+
+<div class="activity-icon">
+🏆
+</div>
+
+<div>
+
+<p>
+<strong>New award recorded</strong>
+</p>
+
+<span>
+Community Achievement Award
+</span>
+
+</div>
+
+</div>
+
+
+<div class="activity-item">
+
+<div class="activity-icon">
+📚
+</div>
+
+<div>
+
+<p>
+<strong>New Academy student enrolled</strong>
+</p>
+
+<span>
+Digital Skills Programme
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Announcements | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+/* HEADER */
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.7;
+    color:#e5eaf1;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1000px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+/* TITLE */
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.gold{
+    color:#d4af37;
+}
+
+.title p{
+    color:#687386;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:1px solid #dfe4eb;
+    border-radius:7px;
+    font-size:15px;
+    outline:none;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+    border-left:5px solid #d4af37;
+}
+
+.announcement.pinned{
+    border-left:5px solid #071b36;
+}
+
+.badge{
+    display:inline-block;
+    background:#d4af37;
+    color:#071b36;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.announcement h3{
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.date{
+    color:#687386;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.announcement p{
+    color:#586678;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.read-more{
+    display:inline-block;
+    margin-top:15px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* EMPTY */
+
+.no-result{
+    display:none;
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:12px;
+    color:#687386;
+}
+
+/* JOIN */
+
+.join{
+    margin-top:50px;
+    background:#071b36;
+    color:white;
+    padding:40px 25px;
+    border-radius:14px;
+    text-align:center;
+}
+
+.join h2{
+    color:#d4af37;
+    margin-bottom:12px;
+}
+
+.join p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .announcement h3{
+        font-size:18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>📢 Announcements</h1>
+
+<p>
+Stay updated with the latest news, opportunities,
+events and important information from Success Circle.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="title">
+
+<h2>
+Latest <span class="gold">Updates</span>
+</h2>
+
+<p>
+Important information and updates for Success Circle members.
+</p>
+
+</div>
+
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔎 Search announcements..."
+onkeyup="searchAnnouncements()">
+
+</div>
+
+
+<div id="announcements">
+
+
+<!-- PINNED -->
+
+<div class="announcement pinned">
+
+<span class="badge">
+📌 PINNED
+</span>
+
+<h3>
+Welcome to Success Circle
+</h3>
+
+<div class="date">
+August 16, 2026 • General Announcement
+</div>
+
+<p>
+Welcome to the Success Circle community. Our mission is
+to empower people, build useful skills and create meaningful
+opportunities for members across Nigeria.
+</p>
+
+<a href="#" class="read-more">
+Read More →
+</a>
+
+</div>
+
+
+<!-- ACADEMY -->
+
+<div class="announcement">
+
+<span class="badge">
+📚 ACADEMY
+</span>
+
+<h3>
+Success Academy Registration Now Open
+</h3>
+
+<div class="date">
+August 15, 2026 • Success Academy
+</div>
+
+<p>
+Members can now explore available learning programmes,
+develop new skills and take part in upcoming training sessions.
+</p>
+
+<a href="#" class="read-more">
+Read More →
+</a>
+
+</div>
+
+
+<!-- EVENTS -->
+
+<div class="announcement">
+
+<span class="badge">
+📅 EVENTS
+</span>
+
+<h3>
+Upcoming Success Circle Community Activities
+</h3>
+
+<div class="date">
+August 14, 2026 • Events
+</div>
+
+<p>
+New community activities and member engagement programmes
+will be announced regularly. Members are encouraged to
+participate actively.
+</p>
+
+<a href="events.html" class="read-more">
+View Events →
+</a>
+
+</div>
+
+
+<!-- OPPORTUNITIES -->
+
+<div class="announcement">
+
+<span class="badge">
+💼 OPPORTUNITIES
+</span>
+
+<h3>
+New Opportunities for Members
+</h3>
+
+<div class="date">
+August 13, 2026 • Opportunities
+</div>
+
+<p>
+Members can check the Opportunities section for available
+training programmes, internships, projects and other useful
+opportunities.
+</p>
+
+<a href="opportunities.html" class="read-more">
+View Opportunities →
+</a>
+
+</div>
+
+
+<!-- COMMUNITY -->
+
+<div class="announcement">
+
+<span class="badge">
+👥 COMMUNITY
+</span>
+
+<h3>
+Connect With Other Success Circle Members
+</h3>
+
+<div class="date">
+August 12, 2026 • Community
+</div>
+
+<p>
+Explore the Success Circle community and connect with members
+based on their skills, location and professional interests.
+</p>
+
+<a href="community.html" class="read-more">
+Visit Community →
+</a>
+
+</div>
+
+
+<!-- CHAPTERS -->
+
+<div class="announcement">
+
+<span class="badge">
+🌍 CHAPTERS
+</span>
+
+<h3>
+State & City Chapters Are Available
+</h3>
+
+<div class="date">
+August 11, 2026 • Chapters
+</div>
+
+<p>
+Members can now explore Success Circle chapters across
+different states and cities in Nigeria.
+</p>
+
+<a href="chapters.html" class="read-more">
+Explore Chapters →
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="no-result" id="noResult">
+
+No announcements found.
+
+</div>
+
+
+<div class="join">
+
+<h2>🔔 Stay Connected</h2>
+
+<p>
+Check this page regularly so you don't miss important
+Success Circle updates, events, learning opportunities
+and community activities.
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+function searchAnnouncements(){
+
+    let input =
+    document.getElementById("search").value.toLowerCase();
+
+    let announcements =
+    document.querySelectorAll(".announcement");
+
+    let visible = 0;
+
+    announcements.forEach(function(item){
+
+        let text =
+        item.innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+            item.style.display = "";
+
+            visible++;
+
+        }else{
+
+            item.style.display = "none";
+
+        }
+
+    });
+
+    let noResult =
+    document.getElementById("noResult");
+
+    if(visible === 0){
+
+        noResult.style.display = "block";
+
+    }else{
+
+        noResult.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

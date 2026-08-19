@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Success Circle Academy</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:55px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#e3e8ef;
+    line-height:1.6;
+}
+
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.loading{
+    background:white;
+    padding:40px;
+    text-align:center;
+    border-radius:12px;
+    color:#687386;
+}
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.course{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.course-top{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+.icon{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.category{
+    color:#d4af37;
+    font-size:12px;
+    font-weight:bold;
+    text-transform:uppercase;
+}
+
+.course-body{
+    padding:25px;
+}
+
+.course-body h2{
+    color:#071b36;
+    margin-bottom:10px;
+}
+
+.description{
+    color:#687386;
+    line-height:1.6;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.info-box{
+    background:#f5f7fb;
+    padding:10px 5px;
+    text-align:center;
+    border-radius:7px;
+}
+
+.info-box small{
+    display:block;
+    color:#687386;
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.info-box strong{
+    color:#071b36;
+    font-size:12px;
+}
+
+.view-btn{
+    display:block;
+    width:100%;
+    padding:14px;
+    background:#071b36;
+    color:white;
+    text-align:center;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+    border:none;
+}
+
+.empty{
+    display:none;
+    background:white;
+    padding:45px 20px;
+    text-align:center;
+    border-radius:12px;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:700px){
+
+    .courses{
+        grid-template-columns:1fr;
+    }
+
+    .info{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>
+🎓 Success Circle Academy
+</h1>
+
+<p>
+Learn digital skills, business, career and personal development.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div id="loading" class="loading">
+⏳ Loading courses...
+</div>
+
+<div id="courses" class="courses">
+</div>
+
+<div id="empty" class="empty">
+
+<h2>📚 No Courses Available</h2>
+
+<p>
+Courses will appear here soon.
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+const client =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+async function loadCourses(){
+
+const loading =
+document.getElementById("loading");
+
+const coursesBox =
+document.getElementById("courses");
+
+const empty =
+document.getElementById("empty");
+
+
+try{
+
+const {
+data:courses,
+error
+} =
+await client
+.from("courses")
+.select("*")
+.eq("status","published")
+.order("created_at",{
+ascending:false
+});
+
+
+if(error){
+
+throw error;
+
+}
+
+
+loading.style.display =
+"none";
+
+
+if(!courses || courses.length === 0){
+
+empty.style.display =
+"block";
+
+return;
+
+}
+
+
+courses.forEach(function(course){
+
+const card =
+document.createElement("div");
+
+card.className =
+"course";
+
+
+card.innerHTML = `
+
+<div class="course-top">
+
+<div class="icon">
+${course.icon || "📚"}
+</div>
+
+<div class="category">
+${escapeHtml(course.category || "Course")}
+</div>
+
+</div>
+
+
+<div class="course-body">
+
+<h2>
+${escapeHtml(course.title || "Course")}
+</h2>
+
+
+<div class="description">
+${escapeHtml(
+course.description ||
+"Learn valuable skills with Success Circle Academy."
+)}
+</div>
+
+
+<div class="info">
+
+<div class="info-box">
+
+<small>
+LEVEL
+</small>
+
+<strong>
+${escapeHtml(course.level || "Beginner")}
+</strong>
+
+</div>
+
+
+<div class="info-box">
+
+<small>
+DURATION
+</small>
+
+<strong>
+${escapeHtml(course.duration || "Flexible")}
+</strong>
+
+</div>
+
+
+<div class="info-box">
+
+<small>
+LESSONS
+</small>
+
+<strong>
+${course.lessons_count || 0}
+</strong>
+
+</div>
+
+</div>
+
+
+<button
+class="view-btn"
+onclick="openCourse('${course.id}')"
+>
+👁 View Course
+</button>
+
+</div>
+
+`;
+
+
+coursesBox.appendChild(card);
+
+});
+
+}
+catch(error){
+
+loading.style.display =
+"none";
+
+coursesBox.innerHTML = `
+
+<div style="
+background:white;
+padding:25px;
+border-radius:10px;
+color:#a52a2a;
+">
+
+❌ Unable to load courses:<br><br>
+
+${escapeHtml(error.message)}
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/*
+========================================
+OPEN COURSE
+========================================
+*/
+
+function openCourse(courseId){
+
+if(!courseId){
+
+alert("❌ Course ID is missing.");
+
+return;
+
+}
+
+
+/*
+SAVE COURSE ID
+*/
+
+localStorage.setItem(
+"successCircleSelectedCourse",
+courseId
+);
+
+
+/*
+SAVE ALSO IN SESSION
+*/
+
+sessionStorage.setItem(
+"successCircleSelectedCourse",
+courseId
+);
+
+
+/*
+GO TO DETAILS
+*/
+
+window.location.href =
+"course-details.html";
+
+}
+
+
+/*
+========================================
+SECURITY
+========================================
+*/
+
+function escapeHtml(text){
+
+return String(text)
+
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+loadCourses();
+
+</script>
+
+</body>
+
+</html>

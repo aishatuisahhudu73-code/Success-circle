@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Digital Membership ID | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:45px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#e4e9f0;
+}
+
+.container{
+    max-width:850px;
+    margin:45px auto;
+    padding:0 20px;
+}
+
+.id-card{
+    background:#071b36;
+    color:white;
+    border:4px solid #d4af37;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.id-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(212,175,55,.5);
+    padding-bottom:20px;
+    margin-bottom:25px;
+}
+
+.brand h2{
+    color:#d4af37;
+    font-size:25px;
+}
+
+.brand p{
+    color:#dce2ea;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.badge{
+    font-size:42px;
+}
+
+.id-body{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.photo{
+    width:140px;
+    height:155px;
+    background:#d4af37;
+    color:#071b36;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    font-weight:bold;
+    flex-shrink:0;
+    overflow:hidden;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.info{
+    flex:1;
+}
+
+.info-row{
+    margin-bottom:14px;
+}
+
+.info-row span{
+    display:block;
+    color:#b9c3d0;
+    font-size:11px;
+    margin-bottom:4px;
+}
+
+.info-row strong{
+    color:white;
+    font-size:15px;
+}
+
+.gold{
+    color:#d4af37 !important;
+}
+
+.status{
+    display:inline-block !important;
+    background:#dff5e7;
+    color:#18753b !important;
+    padding:6px 13px;
+    border-radius:20px;
+    font-size:12px !important;
+    font-weight:bold;
+}
+
+.id-footer{
+    border-top:1px solid rgba(212,175,55,.5);
+    margin-top:25px;
+    padding-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.id-footer p{
+    color:#b9c3d0;
+    font-size:11px;
+}
+
+.id-footer strong{
+    color:#d4af37;
+}
+
+.actions{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    flex:1;
+    padding:14px;
+    border-radius:7px;
+    text-align:center;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    border:none;
+    font-size:14px;
+}
+
+.download{
+    background:#d4af37;
+    color:#071b36;
+}
+
+.back-btn{
+    background:#071b36;
+    color:white;
+}
+
+.message{
+    display:none;
+    background:white;
+    margin-bottom:20px;
+    padding:18px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    color:#b42318;
+}
+
+.note{
+    background:white;
+    margin-top:30px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
+    text-align:center;
+    color:#687386;
+    font-size:13px;
+    line-height:1.6;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:650px){
+
+    .id-card{
+        padding:20px;
+    }
+
+    .id-body{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .photo{
+        width:120px;
+        height:135px;
+    }
+
+    .id-top{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .id-footer{
+        flex-direction:column;
+        gap:8px;
+        text-align:center;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+}
+
+@media print{
+
+    header,
+    .hero,
+    .actions,
+    .note,
+    footer,
+    .message{
+        display:none !important;
+    }
+
+    body{
+        background:white;
+    }
+
+    .container{
+        margin:20px auto;
+    }
+
+    .id-card{
+        box-shadow:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Digital Membership ID</h1>
+
+<p>
+Your official Success Circle digital membership card.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div id="message" class="message"></div>
+
+
+<div class="id-card" id="membershipCard">
+
+<div class="id-top">
+
+<div class="brand">
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People • Building Skills • Creating Opportunities
+</p>
+
+</div>
+
+<div class="badge">
+👑
+</div>
+
+</div>
+
+
+<div class="id-body">
+
+
+<div class="photo" id="photoBox">
+👤
+</div>
+
+
+<div class="info">
+
+
+<div class="info-row">
+
+<span>
+FULL NAME
+</span>
+
+<strong id="memberName">
+Loading...
+</strong>
+
+</div>
+
+
+<div class="info-row">
+
+<span>
+MEMBERSHIP ID
+</span>
+
+<strong class="gold" id="membershipId">
+Loading...
+</strong>
+
+</div>
+
+
+<div class="info-row">
+
+<span>
+STATE
+</span>
+
+<strong id="memberState">
+Loading...
+</strong>
+
+</div>
+
+
+<div class="info-row">
+
+<span>
+MEMBERSHIP TYPE
+</span>
+
+<strong>
+Success Circle Member
+</strong>
+
+</div>
+
+
+<div class="info-row">
+
+<span>
+STATUS
+</span>
+
+<span class="status">
+✓ ACTIVE MEMBER
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="id-footer">
+
+<p>
+Member Since:
+<strong id="memberSince">
+Loading...
+</strong>
+</p>
+
+<p>
+Official Digital ID
+</p>
+
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<button
+class="btn download"
+onclick="window.print()"
+>
+📥 Download / Print ID
+</button>
+
+
+<a
+href="dashboard.html"
+class="btn back-btn"
+>
+← Back to Dashboard
+</a>
+
+</div>
+
+
+<div class="note">
+
+<strong>🔐 Official Membership ID</strong>
+
+<br><br>
+
+This digital ID is connected to your
+Success Circle member account.
+
+Your membership information is loaded
+from the secure member database.
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/*
+==================================================
+SUCCESS CIRCLE SUPABASE
+==================================================
+*/
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+
+const client =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/*
+==================================================
+ELEMENTS
+==================================================
+*/
+
+const memberName =
+document.getElementById("memberName");
+
+const membershipId =
+document.getElementById("membershipId");
+
+const memberState =
+document.getElementById("memberState");
+
+const memberSince =
+document.getElementById("memberSince");
+
+const photoBox =
+document.getElementById("photoBox");
+
+const message =
+document.getElementById("message");
+
+
+/*
+==================================================
+LOAD MEMBER
+==================================================
+*/
+
+async function loadMember(){
+
+try{
+
+
+/*
+GET CURRENT USER
+*/
+
+const {
+data: {
+session
+}
+} = await client.auth.getSession();
+
+
+if(!session){
+
+showError(
+"Your session has expired. Please login again."
+);
+
+setTimeout(function(){
+
+window.location.href =
+"login.html";
+
+},2000);
+
+return;
+
+}
+
+
+const user =
+session.user;
+
+
+/*
+==================================================
+GET PROFILE
+==================================================
+*/
+
+const {
+data: profile,
+error
+} = await client
+.from("profiles")
+.select("*")
+.eq("id", user.id)
+.single();
+
+
+if(error){
+
+console.error(error);
+
+throw new Error(
+"Unable to load your member profile."
+);
+
+}
+
+
+/*
+==================================================
+DISPLAY INFORMATION
+==================================================
+*/
+
+memberName.textContent =
+profile.full_name ||
+user.user_metadata?.full_name ||
+"Success Circle Member";
+
+
+membershipId.textContent =
+profile.membership_id ||
+"SC-2026-" +
+user.id.substring(0,8).toUpperCase();
+
+
+memberState.textContent =
+profile.state ||
+"Nigeria";
+
+
+/*
+MEMBER SINCE
+*/
+
+if(profile.created_at){
+
+const date =
+new Date(profile.created_at);
+
+memberSince.textContent =
+date.toLocaleDateString(
+"en-US",
+{
+month:"long",
+year:"numeric"
+}
+);
+
+}else{
+
+memberSince.textContent =
+"2026";
+
+}
+
+
+/*
+==================================================
+PHOTO
+==================================================
+
+If photo_url exists in the profile,
+display it.
+*/
+
+if(profile.photo_url){
+
+photoBox.innerHTML =
+'<img src="' +
+profile.photo_url +
+'" alt="Member Photo">';
+
+}
+
+
+/*
+SUCCESS
+*/
+
+console.log(
+"Member profile loaded successfully."
+);
+
+
+}catch(error){
+
+console.error(error);
+
+showError(
+"❌ " +
+(error.message ||
+"Something went wrong.")
+);
+
+}
+
+}
+
+
+/*
+==================================================
+ERROR
+==================================================
+*/
+
+function showError(text){
+
+message.textContent =
+text;
+
+message.style.display =
+"block";
+
+}
+
+
+/*
+==================================================
+START
+==================================================
+*/
+
+loadMember();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Events | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#071b36;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.7;
+    color:#e5eaf1;
+}
+
+.container{
+    max-width:1100px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.gold{
+    color:#d4af37;
+}
+
+.title p{
+    color:#687386;
+}
+
+.events{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.event{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.event-top{
+    background:#071b36;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.event-icon{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.event-top h3{
+    color:#d4af37;
+    font-size:22px;
+}
+
+.event-body{
+    padding:25px;
+}
+
+.event-body p{
+    color:#687386;
+    line-height:1.6;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.info span{
+    background:#edf2f7;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.event-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    background:#071b36;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.calendar{
+    margin-top:50px;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.07);
+}
+
+.calendar h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.month{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.month-card{
+    border:1px solid #e3e7ed;
+    padding:18px;
+    border-radius:10px;
+}
+
+.month-card h3{
+    color:#d4af37;
+    margin-bottom:8px;
+}
+
+.month-card p{
+    color:#687386;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.cta{
+    margin-top:50px;
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:40px 25px;
+    border-radius:14px;
+}
+
+.cta h2{
+    color:#d4af37;
+    margin-bottom:12px;
+}
+
+.cta p{
+    max-width:650px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.cta a{
+    display:inline-block;
+    margin-top:20px;
+    background:#d4af37;
+    color:#071b36;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:50px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:800px){
+
+    .events{
+        grid-template-columns:1fr;
+    }
+
+    .month{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:31px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="dashboard.html" class="back">
+← Dashboard
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>📅 Events</h1>
+
+<p>
+Stay connected with Success Circle programs, workshops,
+meetings, competitions and community activities.
+</p>
+
+</section>
+
+
+<div class="container">
+
+
+<div class="title">
+
+<h2>
+Upcoming <span class="gold">Events</span>
+</h2>
+
+<p>
+Join our activities and connect with other Success Circle members.
+</p>
+
+</div>
+
+
+<div class="events">
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">🎓</div>
+
+<h3>Success Academy Training</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+Practical learning session focused on personal development,
+digital skills and career growth.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>🌍 Online</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">💻</div>
+
+<h3>Digital Skills Workshop</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+An interactive workshop designed to help members develop
+useful digital and technology skills.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>💻 Online</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">🗣️</div>
+
+<h3>Leadership & Personal Development</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+A session focused on leadership, communication,
+confidence and personal growth.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>👥 Members</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">🏆</div>
+
+<h3>Success Circle Competition</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+A friendly competition designed to encourage creativity,
+knowledge, teamwork and practical skills.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>🏆 Competition</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">🤝</div>
+
+<h3>Community Networking</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+Connect with members, share ideas, build relationships
+and discover new opportunities.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>🤝 Networking</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+<div class="event">
+
+<div class="event-top">
+
+<div class="event-icon">🌟</div>
+
+<h3>Success Circle Annual Event</h3>
+
+</div>
+
+<div class="event-body">
+
+<p>
+Our special annual gathering to celebrate achievements,
+members and the progress of Success Circle.
+</p>
+
+<div class="info">
+
+<span>📅 Date: TBA</span>
+<span>⏰ Time: TBA</span>
+<span>🌍 Community</span>
+
+</div>
+
+<a href="#" class="event-btn">
+View Event
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="calendar">
+
+<h2>
+📆 <span class="gold">Program Calendar</span>
+</h2>
+
+
+<div class="month">
+
+
+<div class="month-card">
+
+<h3>January</h3>
+
+<p>
+New Year Goals & Personal Development
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>February</h3>
+
+<p>
+Digital Skills & Career Workshop
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>March</h3>
+
+<p>
+Leadership & Community Development
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>April</h3>
+
+<p>
+Entrepreneurship & Business Skills
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>May</h3>
+
+<p>
+Education & Learning Month
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>June</h3>
+
+<p>
+Technology & Innovation
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>July</h3>
+
+<p>
+Youth Empowerment Activities
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>August</h3>
+
+<p>
+Community Networking & Opportunities
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>September</h3>
+
+<p>
+Skills & Career Development
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>October</h3>
+
+<p>
+Leadership & Volunteerism
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>November</h3>
+
+<p>
+Success Stories & Recognition
+</p>
+
+</div>
+
+
+<div class="month-card">
+
+<h3>December</h3>
+
+<p>
+Annual Review & Achievement Celebration
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="cta">
+
+<h2>
+Don't Miss Our Events
+</h2>
+
+<p>
+Members will receive announcements about upcoming programs,
+meetings and important Success Circle activities.
+</p>
+
+<a href="registration.html">
+Become a Member
+</a>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+</html>

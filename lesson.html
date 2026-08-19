@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesson | Success Circle</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+/* HEADER */
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.back{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:45px 20px;
+}
+
+.lesson-icon{
+    font-size:55px;
+    margin-bottom:12px;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#e3e8ef;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* LOADING */
+
+.loading{
+    background:white;
+    padding:40px;
+    text-align:center;
+    border-radius:12px;
+    color:#687386;
+}
+
+/* ERROR */
+
+.error{
+    display:none;
+    background:#fff1f1;
+    color:#a52a2a;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* LESSON */
+
+.lesson-card{
+    display:none;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.lesson-card h2{
+    color:#071b36;
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.lesson-text{
+    color:#687386;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* CONTENT */
+
+.content-section{
+    margin-top:30px;
+}
+
+.content-section h3{
+    color:#071b36;
+    margin-bottom:12px;
+}
+
+.content-section p{
+    color:#687386;
+    line-height:1.8;
+}
+
+/* VIDEO */
+
+.video-box{
+    margin-top:25px;
+    background:#071b36;
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.video-box div{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+/* COMPLETE */
+
+.complete-btn{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    background:#d4af37;
+    color:#071b36;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* NAVIGATION */
+
+.navigation{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+}
+
+.nav-btn{
+    flex:1;
+    padding:13px;
+    border:none;
+    border-radius:7px;
+    background:#071b36;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.nav-btn:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+/* SUCCESS */
+
+.success{
+    display:none;
+    margin-top:20px;
+    background:#fff9e8;
+    border:2px solid #d4af37;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.success h3{
+    color:#071b36;
+    margin-bottom:8px;
+}
+
+.success p{
+    color:#687386;
+    line-height:1.6;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .lesson-card{
+        padding:22px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a
+href="course-lessons.html"
+class="back"
+>
+← Lessons
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<div class="lesson-icon">
+📖
+</div>
+
+<h1 id="heroTitle">
+Lesson
+</h1>
+
+<p id="heroCourse">
+Success Circle Academy
+</p>
+
+</section>
+
+
+<div class="container">
+
+
+<div
+id="loading"
+class="loading"
+>
+⏳ Loading lesson...
+</div>
+
+
+<div
+id="error"
+class="error"
+>
+</div>
+
+
+<div
+id="lessonCard"
+class="lesson-card"
+>
+
+<h2 id="lessonTitle">
+</h2>
+
+
+<div
+id="lessonText"
+class="lesson-text"
+>
+</div>
+
+
+<div class="content-section">
+
+<h3>
+🎯 What You Will Learn
+</h3>
+
+<p id="learningPoints">
+</p>
+
+</div>
+
+
+<div class="content-section">
+
+<h3>
+📚 Lesson Content
+</h3>
+
+<p id="content">
+</p>
+
+</div>
+
+
+<div class="video-box">
+
+<div>
+🎥
+</div>
+
+<p>
+Video lesson will be added here.
+</p>
+
+</div>
+
+
+<button
+id="completeBtn"
+class="complete-btn"
+>
+✅ Mark Lesson as Complete
+</button>
+
+
+<div
+id="success"
+class="success"
+>
+
+<h3>
+🎉 Lesson Completed!
+</h3>
+
+<p>
+Alhamdulillah! You have successfully completed this lesson.
+</p>
+
+</div>
+
+
+<div class="navigation">
+
+<button
+id="previousBtn"
+class="nav-btn"
+>
+← Previous Lesson
+</button>
+
+
+<button
+id="nextBtn"
+class="nav-btn"
+>
+Next Lesson →
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+SUCCESS CIRCLE
+</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/*
+==================================================
+SUPABASE
+==================================================
+*/
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+const client =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/*
+==================================================
+GET COURSE
+==================================================
+*/
+
+const courseId =
+localStorage.getItem(
+    "successCircleSelectedCourse"
+) ||
+sessionStorage.getItem(
+    "successCircleSelectedCourse"
+);
+
+
+/*
+==================================================
+GET LESSON NUMBER
+==================================================
+*/
+
+let lessonNumber =
+Number(
+    localStorage.getItem(
+        "successCircleSelectedLesson"
+    )
+);
+
+
+/*
+DEFAULT LESSON
+*/
+
+if(!lessonNumber){
+
+    lessonNumber = 1;
+
+}
+
+
+/*
+==================================================
+LESSONS
+==================================================
+*/
+
+let lessons = [];
+
+
+/*
+==================================================
+ELEMENTS
+==================================================
+*/
+
+const loading =
+document.getElementById("loading");
+
+const errorBox =
+document.getElementById("error");
+
+const lessonCard =
+document.getElementById("lessonCard");
+
+const completeBtn =
+document.getElementById("completeBtn");
+
+const successBox =
+document.getElementById("success");
+
+const previousBtn =
+document.getElementById("previousBtn");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+
+/*
+==================================================
+START
+==================================================
+*/
+
+if(!courseId){
+
+showError(
+"No course was selected. Please return to My Courses."
+);
+
+}
+else{
+
+loadLesson();
+
+}
+
+
+/*
+==================================================
+LOAD LESSON
+==================================================
+*/
+
+async function loadLesson(){
+
+try{
+
+const {
+data:{
+user
+},
+error:userError
+} =
+await client.auth.getUser();
+
+
+if(userError){
+
+throw userError;
+
+}
+
+
+if(!user){
+
+window.location.href =
+"login.html";
+
+return;
+
+}
+
+
+/*
+GET COURSE
+*/
+
+const {
+data:course,
+error:courseError
+} =
+await client
+.from("courses")
+.select("*")
+.eq(
+"id",
+courseId
+)
+.single();
+
+
+if(courseError){
+
+throw courseError;
+
+}
+
+
+/*
+CREATE LESSONS
+*/
+
+createLessons(
+course.title
+);
+
+
+/*
+CHECK LESSON NUMBER
+*/
+
+if(
+lessonNumber < 1
+){
+
+lessonNumber = 1;
+
+}
+
+
+if(
+lessonNumber > lessons.length
+){
+
+lessonNumber =
+lessons.length;
+
+}
+
+
+/*
+DISPLAY
+*/
+
+const lesson =
+lessons.find(
+function(item){
+
+return item.id ===
+lessonNumber;
+
+}
+);
+
+
+if(!lesson){
+
+throw new Error(
+"Lesson was not found."
+);
+
+}
+
+
+document.getElementById(
+"heroTitle"
+).textContent =
+lesson.title;
+
+
+document.getElementById(
+"heroCourse"
+).textContent =
+course.title;
+
+
+document.getElementById(
+"lessonTitle"
+).textContent =
+lesson.title;
+
+
+document.getElementById(
+"lessonText"
+).textContent =
+lesson.description;
+
+
+document.getElementById(
+"learningPoints"
+).textContent =
+lesson.learning;
+
+
+document.getElementById(
+"content"
+).textContent =
+lesson.content;
+
+
+loading.style.display =
+"none";
+
+
+lessonCard.style.display =
+"block";
+
+
+/*
+NAVIGATION
+*/
+
+previousBtn.disabled =
+lessonNumber === 1;
+
+
+nextBtn.disabled =
+lessonNumber ===
+lessons.length;
+
+
+/*
+CHECK PROGRESS
+*/
+
+const {
+data:enrollment
+} =
+await client
+.from("enrollments")
+.select("progress")
+.eq(
+"user_id",
+user.id
+)
+.eq(
+"course_id",
+courseId
+)
+.maybeSingle();
+
+
+if(enrollment){
+
+const progress =
+Number(
+enrollment.progress || 0
+);
+
+
+const completedCount =
+Math.round(
+(progress / 100) *
+lessons.length
+);
+
+
+if(
+lessonNumber <=
+completedCount
+){
+
+completeBtn.textContent =
+"✅ Lesson Completed";
+
+completeBtn.disabled =
+true;
+
+successBox.style.display =
+"block";
+
+}
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+showError(
+"Unable to load lesson: " +
+error.message
+);
+
+}
+
+}
+
+
+/*
+==================================================
+CREATE LESSONS
+==================================================
+*/
+
+function createLessons(courseTitle){
+
+lessons = [
+
+{
+id:1,
+
+title:
+"Introduction to " +
+courseTitle,
+
+description:
+"Welcome to this course and learn what you will achieve.",
+
+learning:
+"You will understand the purpose of the course and the skills you are going to develop.",
+
+content:
+"Every successful learning journey starts with understanding the subject. In this lesson, you will become familiar with the course structure, learning goals and the practical skills you will develop."
+},
+
+{
+id:2,
+
+title:
+"Getting Started",
+
+description:
+"Learn the basic concepts and tools you need.",
+
+learning:
+"You will understand the important tools, terms and basic concepts.",
+
+content:
+"Before moving into advanced topics, it is important to understand the foundations. This lesson introduces the basic concepts and prepares you for practical learning."
+},
+
+{
+id:3,
+
+title:
+"Understanding the Fundamentals",
+
+description:
+"Learn the core principles of the subject.",
+
+learning:
+"You will understand the main principles that form the foundation of your skill.",
+
+content:
+"Strong fundamentals make learning easier. Focus on understanding the principles rather than simply memorizing information."
+},
+
+{
+id:4,
+
+title:
+"Practical Skills",
+
+description:
+"Start applying what you have learned.",
+
+learning:
+"You will begin using your knowledge through practical activities.",
+
+content:
+"Practice is an important part of skill development. Try the activities carefully and learn from mistakes as you improve."
+},
+
+{
+id:5,
+
+title:
+"Working With Real Projects",
+
+description:
+"Apply your skills to practical projects.",
+
+learning:
+"You will learn how skills can be used in real situations.",
+
+content:
+"Real projects help you move from theory to practice. Start with simple projects and gradually increase the level of difficulty."
+},
+
+{
+id:6,
+
+title:
+"Professional Techniques",
+
+description:
+"Learn techniques that can improve your work.",
+
+learning:
+"You will discover useful techniques for producing better results.",
+
+content:
+"Professional work requires consistency, attention to detail and continuous improvement. Develop good working habits and review your work regularly."
+},
+
+{
+id:7,
+
+title:
+"Common Mistakes to Avoid",
+
+description:
+"Understand common mistakes and how to improve.",
+
+learning:
+"You will learn how to identify and avoid common mistakes.",
+
+content:
+"Mistakes are part of learning. The goal is to recognize them, understand why they happen and develop better approaches."
+},
+
+{
+id:8,
+
+title:
+"Building Your Portfolio",
+
+description:
+"Learn how to present your skills and projects.",
+
+learning:
+"You will understand how to organize and present your work professionally.",
+
+content:
+"A portfolio allows people to see what you can do. Select your best work, explain your contribution and keep improving your projects."
+},
+
+{
+id:9,
+
+title:
+"Career & Opportunities",
+
+description:
+"Learn how to use your skills professionally.",
+
+learning:
+"You will discover ways to use your new skills for opportunities.",
+
+content:
+"Skills become more valuable when they are applied responsibly. Look for opportunities to practice, volunteer, collaborate and continue learning."
+},
+
+{
+id:10,
+
+title:
+"Final Assessment",
+
+description:
+"Review what you have learned.",
+
+learning:
+"You will review the main ideas and prepare for course completion.",
+
+content:
+"Review all previous lessons, identify areas where you need more practice and make sure you understand the important concepts before completing the course."
+}
+
+];
+
+}
+
+
+/*
+==================================================
+COMPLETE LESSON
+==================================================
+*/
+
+completeBtn.addEventListener(
+"click",
+async function(){
+
+try{
+
+const {
+data:{
+user
+}
+} =
+await client.auth.getUser();
+
+
+if(!user){
+
+window.location.href =
+"login.html";
+
+return;
+
+}
+
+
+/*
+CURRENT PROGRESS
+*/
+
+const total =
+lessons.length;
+
+
+/*
+CALCULATE COMPLETED LESSONS
+*/
+
+let currentProgress = 0;
+
+
+const {
+data:enrollment
+} =
+await client
+.from("enrollments")
+.select("progress")
+.eq(
+"user_id",
+user.id
+)
+.eq(
+"course_id",
+courseId
+)
+.maybeSingle();
+
+
+if(enrollment){
+
+currentProgress =
+Number(
+enrollment.progress || 0
+);
+
+}
+
+
+/*
+CURRENT COMPLETED COUNT
+*/
+
+let completedCount =
+Math.round(
+(currentProgress / 100) *
+total
+);
+
+
+/*
+ADD THIS LESSON
+*/
+
+if(
+lessonNumber >
+completedCount
+){
+
+completedCount++;
+
+}
+
+
+/*
+CALCULATE NEW PROGRESS
+*/
+
+let newProgress =
+Math.round(
+(completedCount / total) *
+100
+);
+
+
+if(newProgress > 100){
+
+newProgress = 100;
+
+}
+
+
+/*
+UPDATE DATABASE
+*/
+
+const {
+error
+} =
+await client
+.from("enrollments")
+.update({
+
+progress:newProgress
+
+})
+.eq(
+"user_id",
+user.id
+)
+.eq(
+"course_id",
+courseId
+);
+
+
+if(error){
+
+throw error;
+
+}
+
+
+/*
+SUCCESS
+*/
+
+completeBtn.textContent =
+"✅ Lesson Completed";
+
+completeBtn.disabled =
+true;
+
+successBox.style.display =
+"block";
+
+
+/*
+IF COURSE COMPLETE
+*/
+
+if(newProgress === 100){
+
+successBox.innerHTML = `
+
+<h3>
+🏆 Course Completed!
+</h3>
+
+<p>
+Alhamdulillah! You have completed all lessons in this course.
+</p>
+
+`;
+
+}
+
+
+}
+catch(error){
+
+alert(
+"❌ Unable to save progress: " +
+error.message
+);
+
+}
+
+});
+
+
+/*
+==================================================
+PREVIOUS
+==================================================
+*/
+
+previousBtn.addEventListener(
+"click",
+function(){
+
+if(
+lessonNumber <= 1
+){
+
+return;
+
+}
+
+
+lessonNumber--;
+
+
+localStorage.setItem(
+"successCircleSelectedLesson",
+lessonNumber
+);
+
+
+loadLesson();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+
+/*
+==================================================
+NEXT
+==================================================
+*/
+
+nextBtn.addEventListener(
+"click",
+function(){
+
+if(
+lessonNumber >=
+lessons.length
+){
+
+return;
+
+}
+
+
+lessonNumber++;
+
+
+localStorage.setItem(
+"successCircleSelectedLesson",
+lessonNumber
+);
+
+
+loadLesson();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+
+/*
+==================================================
+ERROR
+==================================================
+*/
+
+function showError(text){
+
+loading.style.display =
+"none";
+
+errorBox.textContent =
+"❌ " + text;
+
+errorBox.style.display =
+"block";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Membership Registration | Success Circle</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:#071b36;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#d4af37;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.home-btn{
+    color:white;
+    text-decoration:none;
+    border:1px solid #d4af37;
+    padding:9px 16px;
+    border-radius:6px;
+}
+
+.hero{
+    background:#102d4f;
+    color:white;
+    text-align:center;
+    padding:60px 6%;
+}
+
+.hero h1{
+    color:#d4af37;
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.container{
+    max-width:900px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.form-card{
+    background:white;
+    padding:35px;
+    border-radius:14px;
+    box-shadow:0 6px 25px rgba(0,0,0,.08);
+}
+
+.form-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.form-title h2{
+    color:#071b36;
+    margin-bottom:8px;
+}
+
+.form-title span{
+    color:#d4af37;
+}
+
+.section-title{
+    color:#071b36;
+    border-bottom:2px solid #d4af37;
+    padding-bottom:8px;
+    margin:30px 0 20px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.field{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#071b36;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #d7dce4;
+    border-radius:7px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#d4af37;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.photo-box{
+    border:2px dashed #d4af37;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.photo-box p{
+    color:#666;
+    margin-bottom:12px;
+}
+
+.terms{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin:25px 0;
+}
+
+.terms input{
+    width:auto;
+    margin-top:4px;
+}
+
+.terms label{
+    font-weight:normal;
+    color:#555;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:7px;
+    background:#071b36;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.message{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border-radius:8px;
+    text-align:center;
+    line-height:1.7;
+}
+
+.success{
+    background:#eaf7ee;
+    color:#24733c;
+}
+
+.error{
+    background:#fff0f0;
+    color:#b42318;
+}
+
+.note{
+    margin-top:20px;
+    padding:15px;
+    background:#fff8df;
+    border-left:4px solid #d4af37;
+    color:#5d4b13;
+    font-size:14px;
+    line-height:1.6;
+}
+
+footer{
+    background:#071b36;
+    color:white;
+    text-align:center;
+    padding:35px 6%;
+    margin-top:60px;
+}
+
+footer h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+@media(max-width:650px){
+
+    .row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .form-card{
+        padding:22px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SUCCESS CIRCLE
+</div>
+
+<a href="index.html" class="home-btn">
+← Home
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Membership Registration</h1>
+
+<p>
+Join Success Circle and become part of a growing community
+focused on learning, skills, opportunities and growth.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="form-card">
+
+<div class="form-title">
+
+<h2>Become a <span>Member</span></h2>
+
+<p>
+Please provide accurate information when completing
+this registration form.
+</p>
+
+</div>
+
+
+<form id="registrationForm">
+
+<h3 class="section-title">
+👤 Personal Information
+</h3>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>Full Name *</label>
+
+<input
+type="text"
+id="fullName"
+placeholder="Enter your full name"
+required
+>
+
+</div>
+
+
+<div class="field">
+
+<label>Phone Number *</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="e.g. 08012345678"
+required
+>
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>Email Address *</label>
+
+<input
+type="email"
+id="email"
+placeholder="example@email.com"
+required
+>
+
+</div>
+
+
+<div class="field">
+
+<label>Gender</label>
+
+<select id="gender">
+
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<h3 class="section-title">
+📍 Location
+</h3>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>State *</label>
+
+<select id="state" required>
+
+<option value="">Select State</option>
+
+<option>Abia</option>
+<option>Adamawa</option>
+<option>Akwa Ibom</option>
+<option>Anambra</option>
+<option>Bauchi</option>
+<option>Bayelsa</option>
+<option>Benue</option>
+<option>Borno</option>
+<option>Cross River</option>
+<option>Delta</option>
+<option>Ebonyi</option>
+<option>Edo</option>
+<option>Ekiti</option>
+<option>Enugu</option>
+<option>Gombe</option>
+<option>Imo</option>
+<option>Jigawa</option>
+<option>Kaduna</option>
+<option>Kano</option>
+<option>Katsina</option>
+<option>Kebbi</option>
+<option>Kogi</option>
+<option>Kwara</option>
+<option>Lagos</option>
+<option>Nasarawa</option>
+<option>Niger</option>
+<option>Ogun</option>
+<option>Ondo</option>
+<option>Osun</option>
+<option>Oyo</option>
+<option>Plateau</option>
+<option>Rivers</option>
+<option>Sokoto</option>
+<option>Taraba</option>
+<option>Yobe</option>
+<option>Zamfara</option>
+<option>FCT Abuja</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>City / LGA *</label>
+
+<input
+type="text"
+id="city"
+placeholder="Enter your city or LGA"
+required
+>
+
+</div>
+
+</div>
+
+
+<h3 class="section-title">
+🎓 Education & Skills
+</h3>
+
+
+<div class="field">
+
+<label>Education Level</label>
+
+<select id="education">
+
+<option value="">Select Education Level</option>
+<option>Secondary School</option>
+<option>Certificate</option>
+<option>Diploma</option>
+<option>ND</option>
+<option>NCE</option>
+<option>HND</option>
+<option>Bachelor's Degree</option>
+<option>Master's Degree</option>
+<option>Doctorate</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>Skills</label>
+
+<textarea
+id="skills"
+placeholder="Tell us about your skills..."
+></textarea>
+
+</div>
+
+
+<div class="field">
+
+<label>Profession</label>
+
+<input
+type="text"
+id="profession"
+placeholder="e.g. Graphic Designer"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>Area of Interest</label>
+
+<select id="interest">
+
+<option value="">Select an area</option>
+<option>Digital Skills</option>
+<option>Business & Entrepreneurship</option>
+<option>Education</option>
+<option>Leadership</option>
+<option>Career Development</option>
+<option>Technology</option>
+<option>Community Development</option>
+<option>Networking</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+
+<h3 class="section-title">
+📷 Profile Photo
+</h3>
+
+
+<div class="photo-box">
+
+<p>Upload a clear profile photo.</p>
+
+<input
+type="file"
+id="photo"
+accept="image/*"
+>
+
+</div>
+
+
+<h3 class="section-title">
+🔐 Account Security
+</h3>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>Password *</label>
+
+<input
+type="password"
+id="password"
+placeholder="Create a password"
+minlength="6"
+required
+>
+
+</div>
+
+
+<div class="field">
+
+<label>Confirm Password *</label>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm your password"
+minlength="6"
+required
+>
+
+</div>
+
+</div>
+
+
+<div class="terms">
+
+<input
+type="checkbox"
+id="terms"
+required
+>
+
+<label for="terms">
+
+I agree to the Success Circle membership terms
+and confirm that the information I provided is accurate.
+
+</label>
+
+</div>
+
+
+<button
+type="submit"
+class="submit-btn"
+id="submitBtn"
+>
+
+🚀 Create My Account
+
+</button>
+
+
+<div
+id="successMessage"
+class="message success"
+></div>
+
+
+<div
+id="errorMessage"
+class="message error"
+></div>
+
+
+<div class="note">
+
+<strong>🔐 Secure Registration:</strong>
+
+Your password is handled securely by
+Supabase Authentication.
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>SUCCESS CIRCLE</h2>
+
+<p>
+Empowering People. Building Skills. Creating Opportunities.
+</p>
+
+<br>
+
+<p>
+© 2026 Success Circle. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* =========================================
+   SUCCESS CIRCLE SUPABASE CONNECTION
+   ========================================= */
+
+const SUPABASE_URL =
+"https://gzjbgwhsjlwiyldolluk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_hoZ3PEtkv7MgCY7LwdDLnA_Bn8ucYwX";
+
+
+const client =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =========================================
+   FORM
+   ========================================= */
+
+const form =
+document.getElementById("registrationForm");
+
+const submitBtn =
+document.getElementById("submitBtn");
+
+const successMessage =
+document.getElementById("successMessage");
+
+const errorMessage =
+document.getElementById("errorMessage");
+
+
+/* =========================================
+   SUBMIT
+   ========================================= */
+
+form.addEventListener("submit", async function(event){
+
+event.preventDefault();
+
+
+successMessage.style.display = "none";
+errorMessage.style.display = "none";
+
+
+const fullName =
+document.getElementById("fullName").value.trim();
+
+const phone =
+document.getElementById("phone").value.trim();
+
+const email =
+document.getElementById("email").value.trim();
+
+const gender =
+document.getElementById("gender").value;
+
+const state =
+document.getElementById("state").value;
+
+const city =
+document.getElementById("city").value.trim();
+
+const education =
+document.getElementById("education").value;
+
+const skills =
+document.getElementById("skills").value.trim();
+
+const profession =
+document.getElementById("profession").value.trim();
+
+const interest =
+document.getElementById("interest").value;
+
+const password =
+document.getElementById("password").value;
+
+const confirmPassword =
+document.getElementById("confirmPassword").value;
+
+
+/* PASSWORD CHECK */
+
+if(password !== confirmPassword){
+
+showError("❌ Passwords do not match.");
+
+return;
+
+}
+
+
+if(password.length < 6){
+
+showError(
+"❌ Password must contain at least 6 characters."
+);
+
+return;
+
+}
+
+
+/* LOADING */
+
+submitBtn.disabled = true;
+
+submitBtn.innerText =
+"⏳ Creating Account...";
+
+
+try{
+
+
+/* =========================================
+   CREATE SUPABASE ACCOUNT
+   ========================================= */
+
+const result =
+await client.auth.signUp({
+
+email: email,
+
+password: password,
+
+options: {
+
+data: {
+
+full_name: fullName,
+
+phone: phone,
+
+gender: gender,
+
+state: state,
+
+city: city,
+
+education: education,
+
+skills: skills,
+
+profession: profession,
+
+interest: interest
+
+}
+
+}
+
+});
+
+
+if(result.error){
+
+throw result.error;
+
+}
+
+
+if(!result.data.user){
+
+throw new Error(
+"Account could not be created."
+);
+
+}
+
+
+/* =========================================
+   MEMBERSHIP ID
+   ========================================= */
+
+const membershipId =
+"SC-" +
+new Date().getFullYear() +
+"-" +
+result.data.user.id
+.substring(0,8)
+.toUpperCase();
+
+
+/* =========================================
+   SUCCESS
+   ========================================= */
+
+successMessage.innerHTML =
+
+"🎉 <strong>Registration Successful!</strong><br><br>" +
+
+"Welcome to Success Circle, " +
+escapeHtml(fullName) +
+".<br><br>" +
+
+"<strong>Your Membership ID:</strong><br>" +
+
+membershipId +
+
+"<br><br>" +
+
+"Your Success Circle account has been created successfully.";
+
+
+successMessage.style.display =
+"block";
+
+
+form.reset();
+
+
+successMessage.scrollIntoView({
+
+behavior:"smooth",
+
+block:"center"
+
+});
+
+
+}
+catch(error){
+
+console.error(error);
+
+showError(
+"❌ " +
+(error.message ||
+"Registration failed. Please try again.")
+);
+
+}
+finally{
+
+submitBtn.disabled = false;
+
+submitBtn.innerText =
+"🚀 Create My Account";
+
+}
+
+});
+
+
+/* =========================================
+   ERROR MESSAGE
+   ========================================= */
+
+function showError(message){
+
+errorMessage.innerHTML = message;
+
+errorMessage.style.display = "block";
+
+errorMessage.scrollIntoView({
+
+behavior:"smooth",
+
+block:"center"
+
+});
+
+}
+
+
+/* =========================================
+   SAFE TEXT
+   ========================================= */
+
+function escapeHtml(text){
+
+return text
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
